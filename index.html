@@ -267,6 +267,60 @@ canvas.chart{width:100%;height:250px;display:block;background:var(--bg2);border:
 }
 .run-btn:hover{background:#d8ff85}
 .run-btn:disabled{opacity:.55;cursor:wait}
+.btn-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.btn-row .run-btn{width:auto;flex:1}
+.ghost-btn{
+  background:var(--panel2);color:var(--ink);border:1px solid var(--line2);font-weight:600;
+  font-size:14.5px;padding:12px 16px;border-radius:11px;min-height:48px;flex:1;
+}
+.ghost-btn:hover{border-color:var(--cyan)}
+
+/* DSA visualizer */
+[hidden]{display:none!important}
+.dsa-mode{display:flex;gap:6px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:5px;margin-bottom:26px;max-width:420px}
+.dsa-mode-btn{
+  flex:1;background:none;border:none;color:var(--muted);font-family:var(--display);font-weight:700;
+  font-size:15px;padding:11px 10px;min-height:46px;border-radius:8px;transition:all .15s;
+}
+.dsa-mode-btn.active{background:var(--lime);color:#0a1206}
+.algo-label{font-size:14px;font-weight:600;margin-bottom:9px}
+.algo-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.algo-chip{
+  border:1px solid var(--line2);background:var(--panel2);color:var(--muted);border-radius:999px;
+  padding:10px 15px;font-size:13.5px;font-weight:600;min-height:42px;transition:all .15s;
+}
+.algo-chip:hover{color:var(--ink);border-color:var(--cyan)}
+.algo-chip.active{background:var(--cyan);color:#04222a;border-color:var(--cyan)}
+.bars{
+  display:flex;align-items:flex-end;gap:2px;height:260px;background:var(--bg2);
+  border:1px solid var(--line);border-radius:12px;padding:16px 14px 0;overflow:hidden;
+}
+.bar{flex:1;min-width:2px;background:linear-gradient(180deg,#3d6ea5,#274a73);border-radius:3px 3px 0 0;position:relative;transition:height .08s linear}
+.bar span{
+  position:absolute;top:-19px;left:50%;transform:translateX(-50%);
+  font-family:var(--mono);font-size:9.5px;color:var(--faint);white-space:nowrap;
+}
+.bars.dense .bar span{display:none}
+@media(max-width:640px){.bar span{display:none}.bars{height:210px}}
+.bar.compare{background:var(--amber)}
+.bar.swap,.bar.write{background:var(--rose)}
+.bar.done{background:var(--lime)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:16px;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.readout.small .rv{font-size:19px;padding-top:3px}
+.pf-grid{
+  display:grid;grid-template-columns:repeat(28,1fr);gap:2px;background:var(--bg2);
+  border:1px solid var(--line);border-radius:12px;padding:10px;touch-action:pan-y;user-select:none;-webkit-user-select:none;
+}
+.pf-cell{
+  aspect-ratio:1;border-radius:2px;background:#12203a;display:grid;place-items:center;
+  font-family:var(--mono);font-size:9px;color:var(--faint);cursor:pointer;min-width:0;
+}
+.pf-cell.wall{background:#3a4d6e;cursor:pointer}
+.pf-cell.visited{background:rgba(79,216,232,.4)}
+.pf-cell.path{background:var(--amber)}
+.pf-cell.start{background:var(--lime);color:#0a1206;font-weight:600;cursor:grab}
+.pf-cell.end{background:var(--rose);color:#2a060d;font-weight:600;cursor:grab}
 
 /* ---------- experience ---------- */
 .timeline{position:relative;margin-top:6px}
@@ -539,13 +593,14 @@ footer a:hover{color:var(--lime)}
   <!-- ================= PLAYGROUND ================= -->
   <section id="playground">
     <div class="sec-head reveal"><span class="sec-num">02</span><h2>The playground</h2></div>
-    <p class="sec-sub reveal">Don't just read about the work — poke it. Three small interactive models of things I build: a pipeline simulator, an A/B test calculator, and a replay of the red-team harness.</p>
+    <p class="sec-sub reveal">Don't just read about the work — poke it. Four small interactive models of things I build: a pipeline simulator, an A/B test calculator, a replay of the red-team harness, and a data-structures &amp; algorithms visualizer you can run, pause, and step through.</p>
 
     <div class="play-card">
       <div class="play-tabs" role="tablist" aria-label="Playground tools">
         <button class="play-tab active" data-pane="pane-pipe" role="tab" aria-selected="true">⚙ Pipeline simulator</button>
         <button class="play-tab" data-pane="pane-ab" role="tab" aria-selected="false">◐ A/B test calculator</button>
         <button class="play-tab" data-pane="pane-rt" role="tab" aria-selected="false">⛨ Red-team replay</button>
+        <button class="play-tab" data-pane="pane-dsa" role="tab" aria-selected="false">↕ DSA visualizer</button>
       </div>
 
       <!-- pipeline sim -->
@@ -634,6 +689,104 @@ footer a:hover{color:var(--lime)}
           </div>
         </div>
       </div>
+
+      <!-- DSA visualizer -->
+      <div class="play-pane" id="pane-dsa" role="tabpanel">
+        <div class="dsa-mode" role="group" aria-label="Visualizer mode">
+          <button class="dsa-mode-btn active" data-dsamode="sort" type="button">Sorting</button>
+          <button class="dsa-mode-btn" data-dsamode="path" type="button">Pathfinding</button>
+        </div>
+        <div class="play-grid">
+          <div>
+            <div id="dsaSortControls">
+              <div class="algo-label">Algorithm</div>
+              <div class="algo-chips" role="group" aria-label="Sorting algorithm">
+                <button class="algo-chip active" data-algo="bubble" type="button">Bubble sort</button>
+                <button class="algo-chip" data-algo="merge" type="button">Merge sort</button>
+                <button class="algo-chip" data-algo="quick" type="button">Quick sort</button>
+                <button class="algo-chip" data-algo="heap" type="button">Heap sort</button>
+              </div>
+              <div class="ctl">
+                <label for="dsaSize">Array size <output id="dsaSizeOut">32</output></label>
+                <input type="range" id="dsaSize" min="12" max="72" step="4" value="32">
+              </div>
+              <div class="ctl">
+                <label for="dsaSpeed">Speed <output id="dsaSpeedOut">120 steps/s</output></label>
+                <input type="range" id="dsaSpeed" min="1" max="10" step="1" value="6">
+              </div>
+              <div class="btn-row">
+                <button class="ghost-btn" id="dsaShuffle" type="button">⇄ Shuffle</button>
+                <button class="ghost-btn" id="dsaStep" type="button">Step →</button>
+              </div>
+              <div class="btn-row">
+                <button class="run-btn" id="dsaPlay" type="button">▶ Play</button>
+              </div>
+              <div class="legend" aria-hidden="true">
+                <span><i style="background:var(--amber)"></i>Comparing</span>
+                <span><i style="background:var(--rose)"></i>Swapping / writing</span>
+                <span><i style="background:var(--lime)"></i>Sorted</span>
+              </div>
+              <p class="play-note" id="dsaAlgoNote" style="margin-top:16px"></p>
+            </div>
+
+            <div id="dsaPathControls" hidden>
+              <div class="algo-label">Search algorithm</div>
+              <div class="algo-chips" role="group" aria-label="Pathfinding algorithm">
+                <button class="algo-chip active" data-pfalgo="bfs" type="button">Breadth-first</button>
+                <button class="algo-chip" data-pfalgo="dijkstra" type="button">Dijkstra</button>
+                <button class="algo-chip" data-pfalgo="astar" type="button">A*</button>
+              </div>
+              <div class="toggle-row" style="border-top:none;padding-top:0">
+                <span>Weighted terrain (cost 1–9)</span>
+                <button class="switch" id="pfWeighted" role="switch" aria-checked="false" aria-label="Toggle weighted terrain"></button>
+              </div>
+              <div class="btn-row">
+                <button class="ghost-btn" id="pfMaze" type="button">Generate maze</button>
+                <button class="ghost-btn" id="pfClear" type="button">Clear walls</button>
+              </div>
+              <div class="btn-row">
+                <button class="run-btn" id="pfRun" type="button">Run search →</button>
+              </div>
+              <div class="legend" aria-hidden="true">
+                <span><i style="background:var(--lime)"></i>Start</span>
+                <span><i style="background:var(--rose)"></i>Target</span>
+                <span><i style="background:#3a4d6e"></i>Wall</span>
+                <span><i style="background:rgba(79,216,232,.55)"></i>Visited</span>
+                <span><i style="background:var(--amber)"></i>Path</span>
+              </div>
+              <p class="play-note" id="pfAlgoNote" style="margin-top:16px"></p>
+            </div>
+          </div>
+
+          <div>
+            <div id="dsaSortViz">
+              <div class="bars" id="dsaBars" role="img" aria-label="Animated bar chart of the array being sorted"></div>
+              <div class="readout-row">
+                <div class="readout"><div class="rv" id="dsaComps">0</div><div class="rk">Comparisons</div></div>
+                <div class="readout"><div class="rv" id="dsaSwaps">0</div><div class="rk">Swaps / writes</div></div>
+                <div class="readout"><div class="rv" id="dsaProgress">0%</div><div class="rk">Progress</div></div>
+              </div>
+              <div class="readout-row">
+                <div class="readout small"><div class="rv" id="cxBest">—</div><div class="rk">Best time</div></div>
+                <div class="readout small"><div class="rv" id="cxAvg">—</div><div class="rk">Average time</div></div>
+                <div class="readout small"><div class="rv" id="cxWorst">—</div><div class="rk">Worst time</div></div>
+                <div class="readout small"><div class="rv" id="cxSpace">—</div><div class="rk">Extra space</div></div>
+              </div>
+              <div class="verdict" id="dsaStatus"></div>
+            </div>
+
+            <div id="dsaPathViz" hidden>
+              <div class="pf-grid" id="pfGrid" role="img" aria-label="Pathfinding grid. Drag to draw walls, drag the start or target to move them."></div>
+              <div class="readout-row">
+                <div class="readout"><div class="rv" id="pfVisited">—</div><div class="rk">Nodes visited</div></div>
+                <div class="readout"><div class="rv" id="pfLength">—</div><div class="rk">Path length (steps)</div></div>
+                <div class="readout"><div class="rv" id="pfCost">—</div><div class="rk">Path cost</div></div>
+              </div>
+              <div class="verdict" id="pfStatus"></div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -676,6 +829,7 @@ footer a:hover{color:var(--lime)}
       <button class="chip active" data-skillcat="eng">Data engineering</button>
       <button class="chip" data-skillcat="analytics">Analytics &amp; BI</button>
       <button class="chip" data-skillcat="ml">ML &amp; statistics</button>
+      <button class="chip" data-skillcat="cs">CS fundamentals</button>
       <button class="chip" data-skillcat="dev">Development</button>
     </div>
     <div class="skill-cloud" id="skillCloud"></div>
@@ -1099,6 +1253,468 @@ document.getElementById("rtRun").addEventListener("click", function(){
   });
 });
 
+/* ---------- DSA visualizer: sorting ---------- */
+var SORT_INFO = {
+  bubble: {name:"Bubble sort", best:"O(n)", avg:"O(n²)", worst:"O(n²)", space:"O(1)",
+    note:"Bubble sort repeatedly swaps neighbouring out-of-order pairs, so large values “bubble” to the end. Simple and stable, but quadratic — watch the comparison counter explode as the array grows."},
+  merge: {name:"Merge sort", best:"O(n log n)", avg:"O(n log n)", worst:"O(n log n)", space:"O(n)",
+    note:"Merge sort splits the array in half, sorts each half, then merges them in linear time. It guarantees O(n log n) and is stable, at the cost of O(n) extra space for the merge buffer."},
+  quick: {name:"Quick sort", best:"O(n log n)", avg:"O(n log n)", worst:"O(n²)", space:"O(log n)",
+    note:"Quick sort partitions around a pivot — everything smaller goes left, everything larger goes right — then recurses. Fastest in practice on average, but a bad pivot degrades it to O(n²)."},
+  heap: {name:"Heap sort", best:"O(n log n)", avg:"O(n log n)", worst:"O(n log n)", space:"O(1)",
+    note:"Heap sort first builds a max-heap in place, then repeatedly extracts the maximum to the end. Guaranteed O(n log n) with O(1) extra space — the heap is the same structure behind priority queues."}
+};
+var dsaAlgo = "bubble";
+var dsaBase = [];
+var dsaFrames = [];
+var dsaFrameIdx = 0;
+var dsaPlaying = false;
+var dsaRaf = null, dsaLastTs = null, dsaAcc = 0;
+var dsaRates = [4, 8, 15, 30, 60, 120, 220, 380, 650, 1100];
+var dsaBarsEl = document.getElementById("dsaBars");
+var dsaPlayBtn = document.getElementById("dsaPlay");
+
+function genSortFrames(algo, input){
+  var a = input.slice(), comps = 0, swaps = 0, frames = [];
+  function push(type, hi){ frames.push({arr:a.slice(), hi:hi.slice(), type:type, comps:comps, swaps:swaps}); }
+  function swap(i, j){
+    if (i === j) return;
+    var t = a[i]; a[i] = a[j]; a[j] = t; swaps++; push("swap", [i, j]);
+  }
+  push("start", []);
+  if (algo === "bubble") {
+    for (var end = a.length - 1; end > 0; end--) {
+      var swapped = false;
+      for (var i = 0; i < end; i++) {
+        comps++; push("compare", [i, i + 1]);
+        if (a[i] > a[i + 1]) { swap(i, i + 1); swapped = true; }
+      }
+      if (!swapped) break;
+    }
+  } else if (algo === "merge") {
+    (function mergeSort(l, r){
+      if (r - l < 2) return;
+      var m = (l + r) >> 1;
+      mergeSort(l, m); mergeSort(m, r);
+      var aux = a.slice(l, r), i = 0, j = m - l, k = l;
+      while (i < m - l && j < r - l) {
+        comps++; push("compare", [l + i, l + j]);
+        if (aux[i] <= aux[j]) a[k] = aux[i++]; else a[k] = aux[j++];
+        swaps++; push("write", [k]); k++;
+      }
+      while (i < m - l) { a[k] = aux[i++]; swaps++; push("write", [k]); k++; }
+      while (j < r - l) { a[k] = aux[j++]; swaps++; push("write", [k]); k++; }
+    })(0, a.length);
+  } else if (algo === "quick") {
+    (function quickSort(lo, hi){
+      if (lo >= hi) return;
+      var pivot = a[hi], i = lo;
+      for (var j = lo; j < hi; j++) {
+        comps++; push("compare", [j, hi]);
+        if (a[j] < pivot) { swap(i, j); i++; }
+      }
+      swap(i, hi);
+      quickSort(lo, i - 1);
+      quickSort(i + 1, hi);
+    })(0, a.length - 1);
+  } else if (algo === "heap") {
+    var heapify = function(n, root){
+      var i = root;
+      while (true) {
+        var largest = i, l = 2 * i + 1, r = l + 1;
+        if (l < n) { comps++; push("compare", [l, largest]); if (a[l] > a[largest]) largest = l; }
+        if (r < n) { comps++; push("compare", [r, largest]); if (a[r] > a[largest]) largest = r; }
+        if (largest === i) break;
+        swap(i, largest); i = largest;
+      }
+    };
+    for (var s = (a.length >> 1) - 1; s >= 0; s--) heapify(a.length, s);
+    for (var e = a.length - 1; e > 0; e--) { swap(0, e); heapify(e, 0); }
+  }
+  push("done", []);
+  return frames;
+}
+
+function dsaStatus(html, cls){
+  var v = document.getElementById("dsaStatus");
+  v.className = "verdict" + (cls ? " " + cls : "");
+  v.innerHTML = html;
+}
+function renderSortFrame(){
+  var f = dsaFrames[dsaFrameIdx];
+  if (!f) return;
+  var bars = dsaBarsEl.children;
+  for (var i = 0; i < bars.length; i++) {
+    bars[i].style.height = f.arr[i] + "%";
+    bars[i].firstChild.textContent = f.arr[i];
+    var cls = "bar";
+    if (f.type === "done") cls += " done";
+    else if (f.hi.indexOf(i) !== -1) cls += " " + f.type;
+    bars[i].className = cls;
+  }
+  document.getElementById("dsaComps").textContent = fmt(f.comps);
+  document.getElementById("dsaSwaps").textContent = fmt(f.swaps);
+  document.getElementById("dsaProgress").textContent =
+    Math.round((dsaFrameIdx / Math.max(dsaFrames.length - 1, 1)) * 100) + "%";
+  if (f.type === "done") {
+    var info = SORT_INFO[dsaAlgo];
+    dsaStatus("<strong>Sorted.</strong> " + info.name + " finished in " + fmt(f.comps) +
+      " comparisons and " + fmt(f.swaps) + " swaps/writes on " + f.arr.length +
+      " elements (average case " + info.avg + "). Switch algorithms to replay the exact same array and compare.", "good");
+  }
+}
+function buildSortBars(){
+  dsaBarsEl.innerHTML = "";
+  dsaBarsEl.className = "bars" + (dsaBase.length > 40 ? " dense" : "");
+  dsaBase.forEach(function(){
+    var b = document.createElement("div");
+    b.className = "bar";
+    b.appendChild(document.createElement("span"));
+    dsaBarsEl.appendChild(b);
+  });
+}
+function resetSort(keepArray){
+  pauseSort();
+  if (!keepArray) {
+    var n = +document.getElementById("dsaSize").value;
+    dsaBase = [];
+    for (var i = 0; i < n; i++) dsaBase.push(8 + Math.floor(Math.random() * 93));
+  }
+  dsaFrames = genSortFrames(dsaAlgo, dsaBase);
+  dsaFrameIdx = 0;
+  buildSortBars();
+  renderSortFrame();
+  var info = SORT_INFO[dsaAlgo];
+  document.getElementById("cxBest").textContent = info.best;
+  document.getElementById("cxAvg").textContent = info.avg;
+  document.getElementById("cxWorst").textContent = info.worst;
+  document.getElementById("cxSpace").textContent = info.space;
+  document.getElementById("dsaAlgoNote").textContent = info.note;
+  dsaStatus("Press <strong>Play</strong> to run " + info.name.toLowerCase() +
+    ", or <strong>Step</strong> to advance one comparison at a time. Shuffle deals a fresh array; switching algorithms replays the same array, so the counters compare fairly.");
+  dsaPlayBtn.textContent = "▶ Play";
+}
+function pauseSort(){
+  dsaPlaying = false;
+  dsaLastTs = null; dsaAcc = 0;
+  if (dsaRaf) cancelAnimationFrame(dsaRaf);
+  dsaRaf = null;
+  dsaPlayBtn.textContent = dsaFrameIdx >= dsaFrames.length - 1 && dsaFrames.length ? "↺ Replay" : "▶ Play";
+}
+function sortTick(ts){
+  if (!dsaPlaying) return;
+  if (dsaLastTs === null) dsaLastTs = ts;
+  var dt = Math.min((ts - dsaLastTs) / 1000, 0.1);
+  dsaLastTs = ts;
+  dsaAcc += dt * dsaRates[+document.getElementById("dsaSpeed").value - 1];
+  var adv = Math.floor(dsaAcc);
+  if (adv > 0) {
+    dsaAcc -= adv;
+    dsaFrameIdx = Math.min(dsaFrameIdx + adv, dsaFrames.length - 1);
+    renderSortFrame();
+    if (dsaFrameIdx >= dsaFrames.length - 1) { pauseSort(); return; }
+  }
+  dsaRaf = requestAnimationFrame(sortTick);
+}
+dsaPlayBtn.addEventListener("click", function(){
+  if (dsaPlaying) { pauseSort(); return; }
+  if (dsaFrameIdx >= dsaFrames.length - 1) { dsaFrameIdx = 0; renderSortFrame(); }
+  dsaPlaying = true;
+  dsaPlayBtn.textContent = "❚❚ Pause";
+  dsaRaf = requestAnimationFrame(sortTick);
+});
+document.getElementById("dsaStep").addEventListener("click", function(){
+  pauseSort();
+  if (dsaFrameIdx >= dsaFrames.length - 1) dsaFrameIdx = 0;
+  else dsaFrameIdx++;
+  renderSortFrame();
+  dsaPlayBtn.textContent = dsaFrameIdx >= dsaFrames.length - 1 ? "↺ Replay" : "▶ Play";
+});
+document.getElementById("dsaShuffle").addEventListener("click", function(){ resetSort(false); });
+document.getElementById("dsaSize").addEventListener("input", function(){
+  document.getElementById("dsaSizeOut").textContent = this.value;
+  resetSort(false);
+});
+document.getElementById("dsaSpeed").addEventListener("input", function(){
+  document.getElementById("dsaSpeedOut").textContent = dsaRates[+this.value - 1] + " steps/s";
+});
+document.querySelectorAll("[data-algo]").forEach(function(chip){
+  chip.addEventListener("click", function(){
+    document.querySelectorAll("[data-algo]").forEach(function(c){ c.classList.remove("active"); });
+    chip.classList.add("active");
+    dsaAlgo = chip.getAttribute("data-algo");
+    resetSort(true);
+  });
+});
+
+/* ---------- DSA visualizer: pathfinding ---------- */
+var PF_COLS = 28, PF_ROWS = 14;
+var pfGridEl = document.getElementById("pfGrid");
+var pfCells = [];
+var pfWalls = {};
+var pfWeights = [];
+var pfStart = 3 * PF_COLS + 2;
+var pfEnd = 10 * PF_COLS + 25;
+var pfVisitedSet = {}, pfPathSet = {};
+var pfAlgo = "bfs";
+var pfTimers = [];
+var PF_INFO = {
+  bfs: "Breadth-first search explores in expanding rings using a queue — O(V + E). It guarantees the fewest steps, but on weighted terrain fewest steps is not the cheapest route, because BFS ignores cell costs.",
+  dijkstra: "Dijkstra’s algorithm always expands the cheapest known cell next (a priority queue — the heap from heap sort). It guarantees the lowest-cost path on weighted terrain, but explores in every direction.",
+  astar: "A* is Dijkstra plus a heuristic — Manhattan distance to the target — that steers the search toward the goal. Same optimal path, typically far fewer nodes visited. It powers routing in maps and games."
+};
+for (var pc = 0; pc < PF_COLS * PF_ROWS; pc++) {
+  var cellEl = document.createElement("div");
+  cellEl.className = "pf-cell";
+  pfGridEl.appendChild(cellEl);
+  pfCells.push(cellEl);
+  pfWeights.push(1);
+}
+function pfNeighbors(idx){
+  var r = Math.floor(idx / PF_COLS), c = idx % PF_COLS, out = [];
+  if (r > 0) out.push(idx - PF_COLS);
+  if (r < PF_ROWS - 1) out.push(idx + PF_COLS);
+  if (c > 0) out.push(idx - 1);
+  if (c < PF_COLS - 1) out.push(idx + 1);
+  return out.filter(function(n){ return !pfWalls[n]; });
+}
+function pfRender(){
+  var weighted = pfWeightedOn();
+  for (var i = 0; i < pfCells.length; i++) {
+    var el = pfCells[i], cls = "pf-cell", label = "";
+    el.style.background = "";
+    if (i === pfStart) { cls += " start"; label = "▶"; }
+    else if (i === pfEnd) { cls += " end"; label = "◎"; }
+    else if (pfWalls[i]) cls += " wall";
+    else if (pfPathSet[i]) cls += " path";
+    else if (pfVisitedSet[i]) cls += " visited";
+    else if (weighted && pfWeights[i] > 1) {
+      el.style.background = "rgba(255,180,84," + (0.10 + pfWeights[i] * 0.055) + ")";
+      label = pfWeights[i];
+    }
+    el.className = cls;
+    el.textContent = label;
+  }
+}
+function pfStatus(html, cls){
+  var v = document.getElementById("pfStatus");
+  v.className = "verdict" + (cls ? " " + cls : "");
+  v.innerHTML = html;
+}
+function pfClearResults(){
+  pfTimers.forEach(clearTimeout);
+  pfTimers = [];
+  pfVisitedSet = {}; pfPathSet = {};
+  document.getElementById("pfVisited").textContent = "—";
+  document.getElementById("pfLength").textContent = "—";
+  document.getElementById("pfCost").textContent = "—";
+}
+function pfPrompt(){
+  pfStatus("Drag on the grid to draw or erase walls, drag the <strong>start</strong> or <strong>target</strong> to move them, then run a search. Turn on weighted terrain to see where BFS stops being optimal.");
+}
+function pfReachable(){
+  var seen = {}, queue = [pfStart];
+  seen[pfStart] = true;
+  while (queue.length) {
+    var cur = queue.shift();
+    if (cur === pfEnd) return true;
+    pfNeighbors(cur).forEach(function(n){
+      if (!seen[n]) { seen[n] = true; queue.push(n); }
+    });
+  }
+  return false;
+}
+function pfMaze(){
+  pfClearResults();
+  for (var attempt = 0; attempt < 30; attempt++) {
+    pfWalls = {};
+    for (var i = 0; i < pfCells.length; i++) {
+      if (i !== pfStart && i !== pfEnd && Math.random() < 0.26) pfWalls[i] = true;
+    }
+    if (pfReachable()) break;
+  }
+  pfRender();
+  pfPrompt();
+}
+var pfWeightedOn = wireSwitch("pfWeighted", function(on){
+  pfClearResults();
+  for (var i = 0; i < pfWeights.length; i++) {
+    pfWeights[i] = on ? (Math.random() < 0.45 ? 1 : 2 + Math.floor(Math.random() * 8)) : 1;
+  }
+  pfRender();
+  pfPrompt();
+});
+function pfSearch(){
+  var parent = {}, order = [], closed = {}, g = {};
+  g[pfStart] = 0;
+  function heuristic(idx){
+    return Math.abs(Math.floor(idx / PF_COLS) - Math.floor(pfEnd / PF_COLS)) +
+           Math.abs((idx % PF_COLS) - (pfEnd % PF_COLS));
+  }
+  if (pfAlgo === "bfs") {
+    var queue = [pfStart], seen = {};
+    seen[pfStart] = true;
+    while (queue.length) {
+      var cur = queue.shift();
+      order.push(cur);
+      if (cur === pfEnd) break;
+      pfNeighbors(cur).forEach(function(n){
+        if (!seen[n]) { seen[n] = true; parent[n] = cur; queue.push(n); }
+      });
+    }
+  } else {
+    var open = [[pfAlgo === "astar" ? heuristic(pfStart) : 0, pfStart]];
+    while (open.length) {
+      var best = 0;
+      for (var oi = 1; oi < open.length; oi++) if (open[oi][0] < open[best][0]) best = oi;
+      var node = open.splice(best, 1)[0][1];
+      if (closed[node]) continue;
+      closed[node] = true;
+      order.push(node);
+      if (node === pfEnd) break;
+      pfNeighbors(node).forEach(function(n){
+        var tentative = g[node] + pfWeights[n];
+        if (g[n] === undefined || tentative < g[n]) {
+          g[n] = tentative;
+          parent[n] = node;
+          open.push([tentative + (pfAlgo === "astar" ? heuristic(n) : 0), n]);
+        }
+      });
+    }
+  }
+  var path = [];
+  if (parent[pfEnd] !== undefined || pfEnd === pfStart) {
+    var step = pfEnd;
+    while (step !== undefined) { path.unshift(step); if (step === pfStart) break; step = parent[step]; }
+    if (path[0] !== pfStart) path = [];
+  }
+  var cost = 0;
+  path.forEach(function(idx, i){ if (i > 0) cost += pfWeights[idx]; });
+  return {order: order, path: path, cost: cost};
+}
+document.getElementById("pfRun").addEventListener("click", function(){
+  pfClearResults();
+  pfRender();
+  var result = pfSearch();
+  var order = result.order, path = result.path;
+  var batch = Math.max(1, Math.ceil(order.length / 80));
+  var visitedShown = 0;
+  var delay = reduced ? 0 : 16;
+  for (var s = 0; s < order.length; s += batch) {
+    (function(slice, stepIdx){
+      pfTimers.push(setTimeout(function(){
+        slice.forEach(function(idx){ pfVisitedSet[idx] = true; });
+        visitedShown += slice.length;
+        document.getElementById("pfVisited").textContent = fmt(visitedShown);
+        pfRender();
+        if (stepIdx + batch >= order.length) {
+          if (!path.length) {
+            pfStatus("<strong>No path exists</strong> — the target is walled off. Erase a wall or generate a new maze and run it again.", "bad");
+            return;
+          }
+          path.forEach(function(idx, pi){
+            pfTimers.push(setTimeout(function(){
+              pfPathSet[idx] = true;
+              pfRender();
+              if (pi === path.length - 1) {
+                document.getElementById("pfLength").textContent = fmt(path.length - 1);
+                document.getElementById("pfCost").textContent = fmt(result.cost);
+                var names = {bfs:"Breadth-first search", dijkstra:"Dijkstra", astar:"A*"};
+                var extra = "";
+                if (pfAlgo === "bfs" && pfWeightedOn())
+                  extra = " Note: BFS found the fewest steps but ignored terrain costs — run Dijkstra or A* on this same grid to compare the path cost.";
+                else if (pfAlgo === "astar")
+                  extra = " The heuristic steered it straight at the target — compare its visited count against Dijkstra on the same grid.";
+                pfStatus("<strong>" + names[pfAlgo] + "</strong> visited " + fmt(order.length) +
+                  " nodes and found a path of " + (path.length - 1) + " steps with total cost " +
+                  fmt(result.cost) + "." + extra, "good");
+              }
+            }, (reduced ? 0 : 34) * pi));
+          });
+        }
+      }, delay * (stepIdx / batch)));
+    })(order.slice(s, s + batch), s);
+  }
+});
+document.getElementById("pfMaze").addEventListener("click", pfMaze);
+document.getElementById("pfClear").addEventListener("click", function(){
+  pfClearResults();
+  pfWalls = {};
+  pfRender();
+  pfPrompt();
+});
+document.querySelectorAll("[data-pfalgo]").forEach(function(chip){
+  chip.addEventListener("click", function(){
+    document.querySelectorAll("[data-pfalgo]").forEach(function(c){ c.classList.remove("active"); });
+    chip.classList.add("active");
+    pfAlgo = chip.getAttribute("data-pfalgo");
+    document.getElementById("pfAlgoNote").textContent = PF_INFO[pfAlgo];
+    pfClearResults();
+    pfRender();
+    pfPrompt();
+  });
+});
+var pfPaintMode = null;
+function pfCellFromEvent(e){
+  var rect = pfGridEl.getBoundingClientRect();
+  var x = e.clientX - rect.left, y = e.clientY - rect.top;
+  if (x < 0 || y < 0 || x >= rect.width || y >= rect.height) return null;
+  var col = Math.floor((x / rect.width) * PF_COLS);
+  var row = Math.floor((y / rect.height) * PF_ROWS);
+  return row * PF_COLS + col;
+}
+function pfApplyPaint(idx){
+  if (idx === null) return;
+  if (pfPaintMode === "start") {
+    if (idx !== pfEnd && !pfWalls[idx]) pfStart = idx;
+  } else if (pfPaintMode === "end") {
+    if (idx !== pfStart && !pfWalls[idx]) pfEnd = idx;
+  } else if (pfPaintMode === "wall") {
+    if (idx !== pfStart && idx !== pfEnd) pfWalls[idx] = true;
+  } else if (pfPaintMode === "erase") {
+    delete pfWalls[idx];
+  }
+  pfRender();
+}
+pfGridEl.addEventListener("pointerdown", function(e){
+  var idx = pfCellFromEvent(e);
+  if (idx === null) return;
+  e.preventDefault();
+  if (pfGridEl.setPointerCapture) {
+    try { pfGridEl.setPointerCapture(e.pointerId); } catch (err) {}
+  }
+  pfClearResults();
+  if (idx === pfStart) pfPaintMode = "start";
+  else if (idx === pfEnd) pfPaintMode = "end";
+  else pfPaintMode = pfWalls[idx] ? "erase" : "wall";
+  pfApplyPaint(idx);
+  pfPrompt();
+});
+pfGridEl.addEventListener("pointermove", function(e){
+  if (!pfPaintMode) return;
+  pfApplyPaint(pfCellFromEvent(e));
+});
+["pointerup", "pointercancel"].forEach(function(ev){
+  pfGridEl.addEventListener(ev, function(){ pfPaintMode = null; });
+});
+
+/* DSA mode toggle + init */
+document.querySelectorAll("[data-dsamode]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    document.querySelectorAll("[data-dsamode]").forEach(function(b){ b.classList.remove("active"); });
+    btn.classList.add("active");
+    var mode = btn.getAttribute("data-dsamode");
+    document.getElementById("dsaSortControls").hidden = mode !== "sort";
+    document.getElementById("dsaSortViz").hidden = mode !== "sort";
+    document.getElementById("dsaPathControls").hidden = mode !== "path";
+    document.getElementById("dsaPathViz").hidden = mode !== "path";
+    if (mode !== "sort") pauseSort();
+  });
+});
+document.getElementById("pfAlgoNote").textContent = PF_INFO.bfs;
+resetSort(false);
+pfMaze();
+
 /* ---------- skills explorer ---------- */
 var SKILLS = {
   eng: [
@@ -1133,8 +1749,18 @@ var SKILLS = {
     ["Statistics","probability, inference, and experiment design behind every A/B test I run."],
     ["Bias detection","fairness checks with GDPR / SOC 2 compliance in view."]
   ],
+  cs: [
+    ["Data Structures & Algorithms","the CS core from my B.Tech in Computer Science — arrays, trees, heaps, hash maps, and graph search. I built the DSA visualizer in the playground above so you can watch them run: four sorting algorithms plus BFS, Dijkstra, and A* pathfinding, with live comparison and swap counters."],
+    ["Sorting & searching","bubble, merge, quick, and heap sort implemented step-by-step in the visualizer — including why merge and heap sort guarantee O(n log n) while quick sort only averages it."],
+    ["Graph search","breadth-first search, Dijkstra, and A* over a grid you can wall off yourself — with weighted terrain to show where plain BFS stops being optimal."],
+    ["Complexity analysis","Big-O reasoning behind the engineering trade-offs: latency budgets in streaming pipelines, query plans in SQL, and memory vs. speed in stream processing."],
+    ["Java","object-oriented programming from my CS degree, alongside Python for data work."],
+    ["Python","the language I reach for first — pipelines, streaming, and the algorithms in the visualizer."],
+    ["SQL","set-based thinking applied daily: joins, window functions, and query optimization that cut latency 40% at NxtWave."]
+  ],
   dev: [
     ["React / TypeScript","front end of the serverless LLM document-intelligence product."],
+    ["Java","object-oriented development from my B.Tech in Computer Science."],
     ["R","statistical analysis and modeling."],
     ["Python","APIs, automation, and services behind the data products."],
     ["SQL","application-grade querying and performance tuning."],
