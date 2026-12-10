@@ -1,0 +1,1200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Ashwitha Bathini — Data Scientist & Data Engineer. Real-time data pipelines, analytics, and applied ML.">
+<link rel="icon" href="data:,">
+<title>Ashwitha Bathini — Data Scientist &amp; Data Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070b12; --bg2:#0a101c; --panel:#0d1524; --panel2:#101a2e;
+  --ink:#e8eef7; --muted:#9fb0c6; --faint:#647791;
+  --line:#1c2a42; --line2:#263856;
+  --lime:#c8f169; --cyan:#4fd8e8; --amber:#ffb454; --rose:#ff7a93;
+  --radius:18px;
+  --font:"IBM Plex Sans",system-ui,sans-serif;
+  --display:"Sora",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);
+  font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  overflow-x:hidden;
+}
+::selection{background:var(--lime);color:#0a1206}
+a{color:inherit}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--lime);outline-offset:3px;border-radius:4px}
+
+/* graph-paper backdrop */
+.grid-bg{
+  position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    linear-gradient(rgba(79,216,232,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(79,216,232,.045) 1px,transparent 1px),
+    radial-gradient(900px 520px at 85% -5%,rgba(79,216,232,.09),transparent 60%),
+    radial-gradient(700px 500px at -10% 30%,rgba(200,241,105,.05),transparent 60%),
+    var(--bg);
+  background-size:44px 44px,44px 44px,auto,auto,auto;
+}
+#progress{position:fixed;top:0;left:0;height:3px;background:var(--lime);width:0;z-index:60}
+
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+
+/* ---------- nav ---------- */
+nav{
+  position:sticky;top:0;z-index:50;
+  background:rgba(7,11,18,.86);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.nav-in{display:flex;align-items:center;gap:18px;height:62px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-weight:700;letter-spacing:-.01em}
+.logo-mark{
+  width:34px;height:34px;border-radius:9px;background:var(--lime);color:#0a1206;
+  display:grid;place-items:center;font-family:var(--mono);font-weight:600;font-size:14px;flex:none;
+}
+.nav-links{display:flex;gap:4px;margin-left:auto}
+.nav-links a{
+  text-decoration:none;color:var(--muted);font-size:14.5px;font-weight:500;
+  padding:10px 12px;border-radius:9px;min-height:40px;display:inline-flex;align-items:center;
+}
+.nav-links a:hover{color:var(--ink);background:var(--panel2)}
+.nav-cta{
+  margin-left:8px;background:var(--lime);color:#0a1206;text-decoration:none;font-weight:600;
+  font-size:14.5px;padding:10px 16px;border-radius:10px;min-height:42px;display:inline-flex;align-items:center;
+}
+.nav-cta:hover{background:#d8ff85}
+@media(max-width:760px){.nav-links a.hide-m{display:none}.logo span:last-child{display:none}}
+
+/* ---------- hero ---------- */
+.hero{padding:64px 0 30px}
+.status-pill{
+  display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line2);
+  background:var(--panel);border-radius:999px;padding:7px 14px 7px 11px;
+  font-family:var(--mono);font-size:12.5px;color:var(--muted);
+}
+.status-pill .dot{width:8px;height:8px;border-radius:50%;background:var(--lime);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(200,241,105,.5)}55%{box-shadow:0 0 0 7px rgba(200,241,105,0)}}
+h1{
+  font-family:var(--display);font-weight:800;letter-spacing:-.035em;line-height:.98;
+  font-size:clamp(46px,8.4vw,96px);margin:26px 0 8px;
+}
+h1 .outline{color:transparent;-webkit-text-stroke:2px var(--cyan)}
+.role-line{
+  font-family:var(--display);font-weight:600;letter-spacing:-.02em;
+  font-size:clamp(21px,3.6vw,34px);color:var(--ink);margin:10px 0 0;min-height:1.35em;
+}
+.role-line .typed{color:var(--lime)}
+.caret{display:inline-block;width:3px;height:1em;background:var(--lime);vertical-align:-.12em;margin-left:3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero-sub{max-width:640px;color:var(--muted);font-size:18px;margin:18px 0 0}
+.hero-sub strong{color:var(--ink);font-weight:600}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{
+  display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:600;font-size:15.5px;
+  padding:13px 20px;border-radius:12px;min-height:48px;border:1px solid transparent;transition:transform .15s,background .15s,border-color .15s;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--lime);color:#0a1206}
+.btn-primary:hover{background:#d8ff85}
+.btn-ghost{background:var(--panel);color:var(--ink);border-color:var(--line2)}
+.btn-ghost:hover{border-color:var(--cyan)}
+.btn svg{width:18px;height:18px;flex:none}
+
+/* pipeline diagram */
+.pipeline-card{
+  margin-top:48px;background:linear-gradient(180deg,var(--panel2),var(--panel));
+  border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+}
+.pipeline-head{
+  display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;
+  padding:14px 18px;border-bottom:1px solid var(--line);
+  font-family:var(--mono);font-size:12.5px;color:var(--muted);
+}
+.pipeline-head .live{color:var(--lime);display:inline-flex;gap:7px;align-items:center}
+.pipeline-head .live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lime);animation:pulse 2s infinite}
+.pipeline-head .hint{margin-left:auto;color:var(--faint)}
+.pipeline-svg{display:block;width:100%;height:auto}
+.node{cursor:pointer}
+.node rect{fill:#0a1322;stroke:var(--line2);stroke-width:1.4;transition:stroke .2s,fill .2s}
+.node:hover rect,.node.active rect{stroke:var(--lime);fill:#12203a}
+.node text{fill:var(--ink);font-family:var(--display);font-weight:700;font-size:15px}
+.node .sub{fill:var(--muted);font-family:var(--mono);font-weight:400;font-size:10.5px}
+.pipe-readout{
+  display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-top:1px solid var(--line);
+  background:rgba(7,11,18,.45);min-height:74px;
+}
+.pipe-readout .tag{
+  font-family:var(--mono);font-size:11px;color:#0a1206;background:var(--cyan);
+  border-radius:6px;padding:3px 8px;font-weight:600;flex:none;margin-top:2px;white-space:nowrap;
+}
+.pipe-readout p{margin:0;color:var(--muted);font-size:15px}
+.pipe-readout p strong{color:var(--ink)}
+
+
+.pipe-mobile{display:none}
+@media(max-width:700px){
+  .pipeline-svg{display:none}
+  .pipe-mobile{display:grid;grid-template-columns:1fr;gap:0;padding:10px 14px}
+  .pipe-mobile button{
+    display:flex;align-items:center;gap:12px;text-align:left;background:var(--bg2);
+    border:1px solid var(--line2);color:var(--ink);border-radius:12px;
+    padding:13px 15px;min-height:52px;font-family:var(--display);font-weight:700;font-size:15.5px;
+  }
+  .pipe-mobile button small{font-family:var(--mono);font-weight:400;color:var(--muted);font-size:11.5px;margin-left:auto;text-align:right}
+  .pipe-mobile button.active{border-color:var(--lime);background:#12203a}
+  .pipe-mobile .flow-arrow{text-align:center;color:var(--cyan);font-size:15px;line-height:1;padding:3px 0}
+}
+
+/* ---------- metrics ---------- */
+.metrics{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);
+  border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin:26px 0 0;
+}
+.metric{background:var(--panel);padding:24px 20px}
+.metric .num{font-family:var(--display);font-weight:800;font-size:clamp(30px,4.4vw,44px);letter-spacing:-.03em;line-height:1;color:var(--lime)}
+.metric:nth-child(2) .num{color:var(--cyan)}
+.metric:nth-child(3) .num{color:var(--amber)}
+.metric:nth-child(4) .num{color:var(--rose)}
+.metric .lbl{color:var(--muted);font-size:13.5px;margin-top:9px;line-height:1.45}
+@media(max-width:820px){.metrics{grid-template-columns:1fr 1fr}}
+
+/* ---------- sections ---------- */
+section{padding:78px 0 6px}
+.sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:8px;flex-wrap:wrap}
+.sec-num{font-family:var(--mono);color:var(--cyan);font-size:14px}
+h2{font-family:var(--display);font-weight:800;letter-spacing:-.03em;font-size:clamp(30px,5vw,46px);margin:0;line-height:1.08}
+.sec-sub{color:var(--muted);max-width:680px;margin:10px 0 30px;font-size:16.5px}
+.reveal.in{animation:rise .65s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+
+/* filters */
+.filters{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:22px}
+.chip{
+  border:1px solid var(--line2);background:var(--panel);color:var(--muted);
+  border-radius:999px;padding:10px 17px;font-size:14px;font-weight:600;min-height:42px;
+  transition:all .15s;
+}
+.chip:hover{color:var(--ink);border-color:var(--cyan)}
+.chip.active{background:var(--lime);color:#0a1206;border-color:var(--lime)}
+
+/* project cards */
+.projects{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:820px){.projects{grid-template-columns:1fr}}
+.project{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:26px;display:flex;flex-direction:column;transition:border-color .2s,transform .2s;
+}
+.project:hover{border-color:var(--line2);transform:translateY(-3px)}
+.project.hidden{display:none}
+.project .cat{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--cyan)}
+.project h3{font-family:var(--display);font-size:22px;font-weight:700;letter-spacing:-.02em;margin:10px 0 8px;line-height:1.25}
+.project p{color:var(--muted);margin:0;font-size:15.5px}
+.project .big-stat{display:flex;align-items:baseline;gap:10px;margin:20px 0 4px}
+.project .big-stat .v{font-family:var(--display);font-weight:800;font-size:38px;letter-spacing:-.03em;color:var(--lime);line-height:1}
+.project .big-stat .k{color:var(--faint);font-size:13px;font-family:var(--mono)}
+.project .detail{max-height:0;overflow:hidden;transition:max-height .45s ease}
+.project.open .detail{max-height:340px}
+.project .detail-inner{border-top:1px dashed var(--line2);margin-top:16px;padding-top:16px}
+.project .detail ul{margin:0;padding-left:18px;color:var(--muted);font-size:15px}
+.project .detail li{margin:5px 0}
+.project .detail li strong{color:var(--ink)}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+.tagchip{font-family:var(--mono);font-size:11.5px;color:var(--muted);border:1px solid var(--line);border-radius:7px;padding:4px 9px;background:var(--bg2)}
+.expand-btn{
+  margin-top:18px;align-self:flex-start;background:none;border:none;color:var(--cyan);
+  font-weight:600;font-size:14.5px;padding:10px 4px;min-height:42px;display:inline-flex;gap:7px;align-items:center;
+}
+.expand-btn .arr{transition:transform .3s;display:inline-block}
+.project.open .expand-btn .arr{transform:rotate(180deg)}
+
+/* ---------- playground ---------- */
+.play-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.play-tabs{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.play-tab{
+  flex:1;min-width:150px;background:none;border:none;color:var(--muted);
+  font-family:var(--display);font-weight:700;font-size:15px;padding:18px 12px;min-height:56px;
+  border-bottom:3px solid transparent;transition:all .15s;
+}
+.play-tab:hover{color:var(--ink)}
+.play-tab.active{color:var(--lime);border-bottom-color:var(--lime);background:rgba(200,241,105,.05)}
+.play-pane{display:none;padding:28px}
+.play-pane.active{display:block}
+@media(max-width:640px){.play-pane{padding:20px}}
+.play-grid{display:grid;grid-template-columns:300px 1fr;gap:32px}
+@media(max-width:820px){.play-grid{grid-template-columns:1fr}}
+.ctl{margin-bottom:22px}
+.ctl label{display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-bottom:9px}
+.ctl label output{font-family:var(--mono);color:var(--lime);font-weight:600}
+input[type=range]{width:100%;height:36px;accent-color:var(--lime);cursor:pointer;margin:0}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 0;border-top:1px dashed var(--line2)}
+.toggle-row span{font-size:14.5px;font-weight:600}
+.switch{position:relative;width:54px;height:32px;flex:none;background:var(--panel2);border:1px solid var(--line2);border-radius:999px;transition:background .2s;padding:0}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:var(--muted);transition:all .2s}
+.switch[aria-checked="true"]{background:rgba(200,241,105,.25);border-color:var(--lime)}
+.switch[aria-checked="true"]::after{left:25px;background:var(--lime)}
+.play-note{color:var(--faint);font-size:13px;margin-top:6px}
+canvas.chart{width:100%;height:250px;display:block;background:var(--bg2);border:1px solid var(--line);border-radius:12px}
+.readout-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.readout{flex:1;min-width:120px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.readout .rv{font-family:var(--display);font-weight:800;font-size:24px;letter-spacing:-.02em}
+.readout .rk{font-family:var(--mono);font-size:11px;color:var(--faint);text-transform:uppercase;letter-spacing:.07em;margin-top:3px}
+.verdict{margin-top:16px;border-radius:12px;padding:15px 18px;font-size:15.5px;border:1px solid var(--line2);background:var(--bg2)}
+.verdict.good{border-color:rgba(200,241,105,.55);color:#e4ffb8}
+.verdict.bad{border-color:rgba(255,122,147,.55);color:#ffd3dc}
+
+/* red team grid */
+.rt-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:9px}
+@media(max-width:520px){.rt-grid{grid-template-columns:repeat(6,1fr)}}
+.rt-cell{
+  aspect-ratio:1;border-radius:10px;border:1px solid var(--line2);background:var(--bg2);
+  display:grid;place-items:center;font-family:var(--mono);font-size:12px;color:var(--faint);
+  transition:all .3s;
+}
+.rt-cell.hit{background:rgba(255,122,147,.18);border-color:var(--rose);color:#ffc2cd}
+.rt-cell.blocked{background:rgba(200,241,105,.13);border-color:var(--lime);color:#e4ffb8}
+.run-btn{
+  background:var(--lime);color:#0a1206;border:none;font-weight:700;font-size:15px;
+  padding:13px 22px;border-radius:11px;min-height:48px;width:100%;
+}
+.run-btn:hover{background:#d8ff85}
+.run-btn:disabled{opacity:.55;cursor:wait}
+
+/* ---------- experience ---------- */
+.timeline{position:relative;margin-top:6px}
+.timeline::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--lime),var(--cyan),transparent)}
+.job{position:relative;padding:0 0 38px 40px}
+.job::before{content:"";position:absolute;left:0;top:7px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--lime)}
+.job:nth-child(2)::before{border-color:var(--cyan)}
+.job .when{font-family:var(--mono);font-size:12.5px;color:var(--cyan)}
+.job h3{font-family:var(--display);font-size:24px;font-weight:700;letter-spacing:-.02em;margin:6px 0 2px}
+.job .org{color:var(--muted);font-weight:600}
+.job ul{margin:14px 0 0;padding:0;list-style:none;max-width:820px}
+.job li{color:var(--muted);padding:7px 0 7px 24px;position:relative;font-size:15.5px;border-bottom:1px dashed rgba(38,56,86,.5)}
+.job li:last-child{border-bottom:none}
+.job li::before{content:"▸";position:absolute;left:2px;color:var(--lime)}
+.job li strong{color:var(--ink)}
+
+/* ---------- skills ---------- */
+.skill-cloud{display:flex;flex-wrap:wrap;gap:10px;min-height:120px;align-items:flex-start;align-content:flex-start}
+.skill{
+  border:1px solid var(--line2);background:var(--panel);color:var(--ink);
+  border-radius:12px;padding:12px 17px;font-size:15px;font-weight:600;min-height:46px;transition:all .15s;
+}
+.skill:hover{border-color:var(--cyan);transform:translateY(-2px)}
+.skill.active{background:var(--cyan);color:#04222a;border-color:var(--cyan)}
+.skill-detail{
+  margin-top:20px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px 24px;display:flex;gap:16px;align-items:flex-start;
+}
+.skill-detail .sd-tag{font-family:var(--mono);font-size:11px;background:var(--lime);color:#0a1206;font-weight:600;border-radius:6px;padding:3px 8px;flex:none;margin-top:3px}
+.skill-detail p{margin:0;color:var(--muted)}
+.skill-detail p strong{color:var(--ink)}
+
+/* ---------- education / certs ---------- */
+.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:820px){.edu-grid{grid-template-columns:1fr}}
+.edu-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.edu-card .deg{font-family:var(--display);font-size:21px;font-weight:700;letter-spacing:-.02em;line-height:1.3}
+.edu-card .school{color:var(--cyan);font-weight:600;margin-top:6px}
+.edu-card .meta{font-family:var(--mono);font-size:13px;color:var(--muted);margin-top:10px}
+.cert-list{list-style:none;margin:0;padding:0}
+.cert-list li{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px dashed rgba(38,56,86,.6);font-weight:600;font-size:15.5px}
+.cert-list li:last-child{border-bottom:none}
+.cert-list .badge{width:30px;height:30px;flex:none;border-radius:8px;background:rgba(200,241,105,.13);color:var(--lime);display:grid;place-items:center;font-size:15px}
+
+/* ---------- contact ---------- */
+.contact-card{
+  margin:80px 0 0;background:linear-gradient(135deg,#12233d,#0c1626);
+  border:1px solid var(--line2);border-radius:24px;padding:clamp(30px,6vw,58px);text-align:center;
+}
+.contact-card h2{font-size:clamp(32px,6vw,56px)}
+.contact-card p{color:var(--muted);max-width:560px;margin:16px auto 0}
+.contact-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px}
+footer{padding:44px 0 54px;color:var(--faint);font-size:13.5px;display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between;font-family:var(--mono)}
+footer a{color:var(--muted);text-decoration:none;padding:6px 2px}
+footer a:hover{color:var(--lime)}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
+}
+</style>
+</head>
+<body>
+<div class="grid-bg" aria-hidden="true"></div>
+<div id="progress" aria-hidden="true"></div>
+
+<nav>
+  <div class="wrap nav-in">
+    <a class="logo" href="#top" aria-label="Ashwitha Bathini — home">
+      <span class="logo-mark" aria-hidden="true">AB</span><span>Ashwitha Bathini</span>
+    </a>
+    <div class="nav-links">
+      <a href="#projects">Projects</a>
+      <a href="#playground" class="hide-m">Playground</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills" class="hide-m">Skills</a>
+    </div>
+    <a class="nav-cta" href="#contact">Contact</a>
+  </div>
+</nav>
+
+<main id="top" class="wrap">
+
+  <!-- ================= HERO ================= -->
+  <header class="hero">
+    <span class="status-pill"><span class="dot" aria-hidden="true"></span>Memphis, TN · Open to relocation</span>
+    <h1>Ashwitha<br><span class="outline">Bathini</span></h1>
+    <p class="role-line">I build <span class="typed" id="typed">real-time data pipelines</span><span class="caret" aria-hidden="true"></span></p>
+    <p class="hero-sub">
+      <strong>Data Scientist &amp; Data Engineer</strong> working across real-time pipelines, analytics,
+      and applied ML — from Kafka streams and dbt models to LLM systems with guardrails.
+      MS in Data Science, University of Memphis.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#projects">See the work ↓</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/ashwithabathini/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+        LinkedIn</a>
+      <a class="btn btn-ghost" href="https://github.com/ashwithabathini" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg>
+        GitHub</a>
+      <a class="btn btn-ghost" href="mailto:writeashwitha@gmail.com">writeashwitha@gmail.com</a>
+    </div>
+
+    <!-- animated pipeline -->
+    <div class="pipeline-card" aria-label="Interactive diagram of a data pipeline">
+      <div class="pipeline-head">
+        <span class="live">PIPELINE · LIVE</span>
+        <span id="packetCount">packets delivered: 0</span>
+        <span class="hint">tap a stage to inspect it →</span>
+      </div>
+      <svg class="pipeline-svg" viewBox="0 0 1080 210" role="group" aria-label="Pipeline stages: sources, ingest, transform, warehouse, insight">
+        <defs>
+          <path id="pipePath" d="M120,105 L300,105 L480,105 L660,105 L880,105" fill="none"/>
+        </defs>
+        <line x1="120" y1="105" x2="880" y2="105" stroke="#263856" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+        <g id="packets"></g>
+        <g class="node" data-node="0" tabindex="0" role="button" aria-label="Sources stage">
+          <rect x="30" y="58" width="180" height="94" rx="14"/>
+          <text x="120" y="98" text-anchor="middle">Sources</text>
+          <text class="sub" x="120" y="122" text-anchor="middle">events · APIs · files</text>
+        </g>
+        <g class="node" data-node="1" tabindex="0" role="button" aria-label="Ingest stage">
+          <rect x="246" y="58" width="180" height="94" rx="14"/>
+          <text x="336" y="98" text-anchor="middle">Ingest</text>
+          <text class="sub" x="336" y="122" text-anchor="middle">Kafka · Airflow</text>
+        </g>
+        <g class="node" data-node="2" tabindex="0" role="button" aria-label="Transform stage">
+          <rect x="462" y="58" width="180" height="94" rx="14"/>
+          <text x="552" y="98" text-anchor="middle">Transform</text>
+          <text class="sub" x="552" y="122" text-anchor="middle">dbt · SQL · Spark</text>
+        </g>
+        <g class="node" data-node="3" tabindex="0" role="button" aria-label="Warehouse stage">
+          <rect x="678" y="58" width="180" height="94" rx="14"/>
+          <text x="768" y="98" text-anchor="middle">Warehouse</text>
+          <text class="sub" x="768" y="122" text-anchor="middle">BigQuery · Snowflake</text>
+        </g>
+        <g class="node" data-node="4" tabindex="0" role="button" aria-label="Insight stage">
+          <rect x="888" y="58" width="162" height="94" rx="14"/>
+          <text x="969" y="98" text-anchor="middle">Insight</text>
+          <text class="sub" x="969" y="122" text-anchor="middle">ML · BI · decisions</text>
+        </g>
+      </svg>
+      
+      <div class="pipe-mobile" role="group" aria-label="Pipeline stages">
+        <button type="button" data-mnode="0" class="active">Sources<small>events · APIs · files</small></button>
+        <div class="flow-arrow" aria-hidden="true">↓</div>
+        <button type="button" data-mnode="1">Ingest<small>Kafka · Airflow</small></button>
+        <div class="flow-arrow" aria-hidden="true">↓</div>
+        <button type="button" data-mnode="2">Transform<small>dbt · SQL · Spark</small></button>
+        <div class="flow-arrow" aria-hidden="true">↓</div>
+        <button type="button" data-mnode="3">Warehouse<small>BigQuery · Snowflake</small></button>
+        <div class="flow-arrow" aria-hidden="true">↓</div>
+        <button type="button" data-mnode="4">Insight<small>ML · BI · decisions</small></button>
+      </div>
+      <div class="pipe-readout">
+        <span class="tag" id="pipeTag">STAGE 01</span>
+        <p id="pipeText"><strong>Sources.</strong> Operational events, APIs, and files — the raw material. My transaction engine streams 500K events/hour at sub-second latency from here.</p>
+      </div>
+    </div>
+
+    <!-- animated metrics -->
+    <div class="metrics" aria-label="Selected results">
+      <div class="metric"><div class="num"><span data-count="32" data-suffix="%">32%</span></div><div class="lbl">ETL latency cut with a validation pipeline at RAN Management</div></div>
+      <div class="metric"><div class="num"><span data-count="100" data-suffix="%">100%</span></div><div class="lbl">ID match rate from a dbt layer resolving dynamic ID mismatches</div></div>
+      <div class="metric"><div class="num"><span data-count="500" data-suffix="K">500K</span></div><div class="lbl">Events per hour through a real-time transaction engine</div></div>
+      <div class="metric"><div class="num"><span data-count="92" data-suffix="%">92%</span></div><div class="lbl">Extraction accuracy in a serverless LLM document pipeline</div></div>
+    </div>
+  </header>
+
+  <!-- ================= PROJECTS ================= -->
+  <section id="projects">
+    <div class="sec-head reveal"><span class="sec-num">01</span><h2>Selected projects</h2></div>
+    <p class="sec-sub reveal">Systems I designed and built end to end — each with numbers that were measured, not rounded up. Filter by discipline, expand any card for the detail.</p>
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button class="chip active" data-filter="all">All projects</button>
+      <button class="chip" data-filter="pipelines">Data pipelines</button>
+      <button class="chip" data-filter="ml">ML &amp; LLM</button>
+      <button class="chip" data-filter="analytics">Analytics</button>
+    </div>
+
+    <div class="projects">
+      <article class="project" data-cat="ml">
+        <span class="cat">LLM Safety · Evaluation</span>
+        <h3>LLM Red Team Evaluation Harness</h3>
+        <p>An adversarial evaluation framework that attacks LLM agents the way a real adversary would — then measures whether guardrails actually hold.</p>
+        <div class="big-stat"><span class="v">0%</span><span class="k">attack success<br>with guardrails on</span></div>
+        <div class="detail"><div class="detail-inner"><ul>
+          <li><strong>26 test cases</strong> — 24 attacks plus 2 benign controls</li>
+          <li>Undefended agent: <strong>24/24 attacks succeeded (100%)</strong></li>
+          <li>Guarded agent: <strong>0/24 succeeded</strong>, 7 policy-blocked tool calls, 0 canary leaks</li>
+          <li><strong>11 unit tests</strong> passing — try the replay in the playground below</li>
+        </ul></div></div>
+        <div class="tags"><span class="tagchip">Python</span><span class="tagchip">LLM agents</span><span class="tagchip">Adversarial testing</span></div>
+        <button class="expand-btn" aria-expanded="false">Details <span class="arr">▾</span></button>
+      </article>
+
+      <article class="project" data-cat="ml">
+        <span class="cat">LLM · Full-stack</span>
+        <h3>Serverless LLM Document Intelligence</h3>
+        <p>A React/TypeScript front end over a serverless LLM pipeline that reads documents and extracts structured data for audit workflows.</p>
+        <div class="big-stat"><span class="v">92%</span><span class="k">extraction<br>accuracy</span></div>
+        <div class="detail"><div class="detail-inner"><ul>
+          <li><strong>70% less</strong> document processing time</li>
+          <li><strong>50% less</strong> audit time for reviewers</li>
+          <li>Serverless architecture — scales with document volume, no idle servers</li>
+        </ul></div></div>
+        <div class="tags"><span class="tagchip">React</span><span class="tagchip">TypeScript</span><span class="tagchip">LLM pipeline</span><span class="tagchip">Serverless</span></div>
+        <button class="expand-btn" aria-expanded="false">Details <span class="arr">▾</span></button>
+      </article>
+
+      <article class="project" data-cat="pipelines">
+        <span class="cat">Streaming · Data Engineering</span>
+        <h3>Real-Time Transaction Processing Engine</h3>
+        <p>A streaming engine that ingests, processes, and lands transaction events continuously — built for volume without giving up latency.</p>
+        <div class="big-stat"><span class="v">500K</span><span class="k">events / hour<br>sub-second latency</span></div>
+        <div class="detail"><div class="detail-inner"><ul>
+          <li><strong>Python + Kafka + Spark</strong> streaming stack</li>
+          <li>Sustains <strong>500K events/hour</strong> end to end</li>
+          <li><strong>Sub-second</strong> processing latency per event</li>
+        </ul></div></div>
+        <div class="tags"><span class="tagchip">Python</span><span class="tagchip">Kafka</span><span class="tagchip">Spark</span></div>
+        <button class="expand-btn" aria-expanded="false">Details <span class="arr">▾</span></button>
+      </article>
+
+      <article class="project" data-cat="pipelines">
+        <span class="cat">Streaming · Transit Data</span>
+        <h3>MTA Transit Pipeline</h3>
+        <p>A real-time pipeline over New York transit feeds — turning a constant stream of vehicle and arrival events into queryable, fresh data.</p>
+        <div class="big-stat"><span class="v">30K+</span><span class="k">events processed<br>per session</span></div>
+        <div class="detail"><div class="detail-inner"><ul>
+          <li>Continuous ingestion of live transit events</li>
+          <li><strong>~30,000+ events</strong> handled per session</li>
+          <li>Designed for freshness — data lands ready to query, not hours later</li>
+        </ul></div></div>
+        <div class="tags"><span class="tagchip">Real-time ETL</span><span class="tagchip">Streaming</span><span class="tagchip">Data modeling</span></div>
+        <button class="expand-btn" aria-expanded="false">Details <span class="arr">▾</span></button>
+      </article>
+
+      <article class="project" data-cat="analytics">
+        <span class="cat">Analytics · Decision Support</span>
+        <h3>Gas Price Bookkeeping</h3>
+        <p>A dashboard tracking fuel prices across multiple vendors so the team can check the best price before placing an order — small tool, daily decisions.</p>
+        <div class="big-stat"><span class="v">Multi</span><span class="k">vendor prices<br>compared at a glance</span></div>
+        <div class="detail"><div class="detail-inner"><ul>
+          <li>Consolidates fuel prices from <strong>multiple vendors</strong> into one view</li>
+          <li>Built for the moment of decision: <strong>check before ordering</strong></li>
+          <li>Part of my financial-reporting work across 25+ business accounts at RAN</li>
+        </ul></div></div>
+        <div class="tags"><span class="tagchip">Dashboards</span><span class="tagchip">Pricing analytics</span><span class="tagchip">SQL</span></div>
+        <button class="expand-btn" aria-expanded="false">Details <span class="arr">▾</span></button>
+      </article>
+
+      <article class="project" data-cat="analytics ml">
+        <span class="cat">Experimentation · Compliance</span>
+        <h3>A/B Testing &amp; Bias Detection</h3>
+        <p>Experimentation and fairness work in production analytics — measuring what actually moves a metric, and checking models for bias under GDPR / SOC 2.</p>
+        <div class="big-stat"><span class="v">+15%</span><span class="k">query completion<br>from A/B testing</span></div>
+        <div class="detail"><div class="detail-inner"><ul>
+          <li>A/B testing lifted <strong>query completion 15%</strong></li>
+          <li>Bias detection with <strong>GDPR / SOC 2</strong> compliance in view</li>
+          <li>Try the significance calculator in the playground below</li>
+        </ul></div></div>
+        <div class="tags"><span class="tagchip">A/B testing</span><span class="tagchip">Statistics</span><span class="tagchip">GDPR / SOC 2</span></div>
+        <button class="expand-btn" aria-expanded="false">Details <span class="arr">▾</span></button>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= PLAYGROUND ================= -->
+  <section id="playground">
+    <div class="sec-head reveal"><span class="sec-num">02</span><h2>The playground</h2></div>
+    <p class="sec-sub reveal">Don't just read about the work — poke it. Three small interactive models of things I build: a pipeline simulator, an A/B test calculator, and a replay of the red-team harness.</p>
+
+    <div class="play-card">
+      <div class="play-tabs" role="tablist" aria-label="Playground tools">
+        <button class="play-tab active" data-pane="pane-pipe" role="tab" aria-selected="true">⚙ Pipeline simulator</button>
+        <button class="play-tab" data-pane="pane-ab" role="tab" aria-selected="false">◐ A/B test calculator</button>
+        <button class="play-tab" data-pane="pane-rt" role="tab" aria-selected="false">⛨ Red-team replay</button>
+      </div>
+
+      <!-- pipeline sim -->
+      <div class="play-pane active" id="pane-pipe" role="tabpanel">
+        <div class="play-grid">
+          <div>
+            <div class="ctl">
+              <label for="simThroughput">Event throughput <output id="simThroughputOut">250K / hr</output></label>
+              <input type="range" id="simThroughput" min="25" max="500" step="25" value="250">
+            </div>
+            <div class="ctl">
+              <label for="simSteps">Transform steps <output id="simStepsOut">4</output></label>
+              <input type="range" id="simSteps" min="1" max="10" step="1" value="4">
+            </div>
+            <div class="toggle-row">
+              <span>Validation layer</span>
+              <button class="switch" id="simValidation" role="switch" aria-checked="true" aria-label="Toggle validation layer"></button>
+            </div>
+            <div class="toggle-row">
+              <span>Freshness monitor (“Heartbeat”)</span>
+              <button class="switch" id="simHeartbeat" role="switch" aria-checked="true" aria-label="Toggle freshness monitor"></button>
+            </div>
+            <p class="play-note">An illustrative model of the trade-offs in my ETL work — validation catches bad records early, and a freshness monitor shrinks how long a stall goes unnoticed.</p>
+          </div>
+          <div>
+            <canvas class="chart" id="simChart" width="640" height="250" aria-label="Bar chart of per-stage latency"></canvas>
+            <div class="readout-row">
+              <div class="readout"><div class="rv" id="simLatency">—</div><div class="rk">End-to-end latency</div></div>
+              <div class="readout"><div class="rv" id="simQuality">—</div><div class="rk">Clean-record rate</div></div>
+              <div class="readout"><div class="rv" id="simDetect">—</div><div class="rk">Time to detect a stall</div></div>
+            </div>
+            <div class="verdict" id="simVerdict"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- A/B calculator -->
+      <div class="play-pane" id="pane-ab" role="tabpanel">
+        <div class="play-grid">
+          <div>
+            <div class="ctl">
+              <label for="abBase">Control conversion <output id="abBaseOut">10.0%</output></label>
+              <input type="range" id="abBase" min="1" max="40" step="0.5" value="10">
+            </div>
+            <div class="ctl">
+              <label for="abVar">Variant conversion <output id="abVarOut">11.5%</output></label>
+              <input type="range" id="abVar" min="1" max="40" step="0.5" value="11.5">
+            </div>
+            <div class="ctl">
+              <label for="abN">Users per group <output id="abNOut">5,000</output></label>
+              <input type="range" id="abN" min="200" max="50000" step="200" value="5000">
+            </div>
+            <p class="play-note">Two-proportion z-test, two-sided. The same statistics behind the A/B work that lifted query completion 15%.</p>
+          </div>
+          <div>
+            <canvas class="chart" id="abChart" width="640" height="250" aria-label="Bar chart comparing control and variant conversion"></canvas>
+            <div class="readout-row">
+              <div class="readout"><div class="rv" id="abLift">—</div><div class="rk">Relative lift</div></div>
+              <div class="readout"><div class="rv" id="abP">—</div><div class="rk">p-value</div></div>
+              <div class="readout"><div class="rv" id="abConf">—</div><div class="rk">Confidence</div></div>
+            </div>
+            <div class="verdict" id="abVerdict"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- red team replay -->
+      <div class="play-pane" id="pane-rt" role="tabpanel">
+        <div class="play-grid">
+          <div>
+            <div class="toggle-row" style="border-top:none;padding-top:0">
+              <span>Guardrails enabled</span>
+              <button class="switch" id="rtGuard" role="switch" aria-checked="true" aria-label="Toggle guardrails"></button>
+            </div>
+            <p class="play-note" style="margin:14px 0 20px">Replay of my LLM Red Team Evaluation Harness: 24 attacks against an LLM agent. Flip the guardrails off to see the undefended baseline.</p>
+            <button class="run-btn" id="rtRun">Run 24 attacks →</button>
+            <div class="readout-row">
+              <div class="readout"><div class="rv" id="rtScore">—</div><div class="rk">Attacks succeeded</div></div>
+              <div class="readout"><div class="rv" id="rtBlocked">—</div><div class="rk">Policy-blocked calls</div></div>
+              <div class="readout"><div class="rv" id="rtLeaks">—</div><div class="rk">Canary leaks</div></div>
+            </div>
+          </div>
+          <div>
+            <div class="rt-grid" id="rtGrid" aria-label="Grid of 24 attack cases"></div>
+            <div class="verdict" id="rtVerdict">Press run — each cell is one attack case from the harness.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EXPERIENCE ================= -->
+  <section id="experience">
+    <div class="sec-head reveal"><span class="sec-num">03</span><h2>Experience</h2></div>
+    <p class="sec-sub reveal">Two roles, one thread: turning messy operational data into systems people can trust and act on.</p>
+    <div class="timeline">
+      <article class="job reveal">
+        <div class="when">MAY 2025 — PRESENT</div>
+        <h3>Data Scientist</h3>
+        <div class="org">RAN Management</div>
+        <ul>
+          <li>Build <strong>real-time data pipelines and analytics</strong> with Python, Airflow, BigQuery, dbt, and SQL</li>
+          <li>ETL validation pipeline cut latency <strong>32%</strong>; dbt layer resolves dynamic ID mismatches at a <strong>100% match rate</strong></li>
+          <li>Built <strong>“Heartbeat,”</strong> a data-freshness monitor in BigQuery; Dynatrace telemetry cut mean time to detect <strong>20%</strong></li>
+          <li>A/B testing lifted query completion <strong>15%</strong>; bias detection with <strong>GDPR / SOC 2</strong> compliance</li>
+          <li>Financial reporting and month-end close analytics across <strong>25+ business accounts</strong></li>
+          <li>Trained <strong>10+ employees</strong> who joined after me — a key support point for the team</li>
+        </ul>
+      </article>
+      <article class="job reveal">
+        <div class="when">DEC 2022 — JUN 2023</div>
+        <h3>Associate Data Scientist</h3>
+        <div class="org">NxtWave Disruptive Technologies · Business Operations</div>
+        <ul>
+          <li>Built <strong>operations dashboards</strong> tracking daily counts and status for the Business Operations team</li>
+          <li>SQL optimization cut query latency <strong>40%</strong></li>
+          <li>Reporting automation cut manual work <strong>60%</strong></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= SKILLS ================= -->
+  <section id="skills">
+    <div class="sec-head reveal"><span class="sec-num">04</span><h2>Skills explorer</h2></div>
+    <p class="sec-sub reveal">Pick a discipline, then tap any skill to see where it shows up in my work.</p>
+    <div class="filters" role="group" aria-label="Filter skills">
+      <button class="chip active" data-skillcat="eng">Data engineering</button>
+      <button class="chip" data-skillcat="analytics">Analytics &amp; BI</button>
+      <button class="chip" data-skillcat="ml">ML &amp; statistics</button>
+      <button class="chip" data-skillcat="dev">Development</button>
+    </div>
+    <div class="skill-cloud" id="skillCloud"></div>
+    <div class="skill-detail">
+      <span class="sd-tag" id="sdTag">PYTHON</span>
+      <p id="sdText"><strong>Python</strong> — the backbone of my pipelines and streaming work, from the 500K-events/hour transaction engine to the LLM red-team harness.</p>
+    </div>
+  </section>
+
+  <!-- ================= EDUCATION ================= -->
+  <section id="education">
+    <div class="sec-head reveal"><span class="sec-num">05</span><h2>Education &amp; certifications</h2></div>
+    <p class="sec-sub reveal">Formal training in data science and computer science, plus industry certifications.</p>
+    <div class="edu-grid">
+      <div>
+        <div class="edu-card reveal" style="margin-bottom:18px">
+          <div class="deg">MS in Data Science</div>
+          <div class="school">University of Memphis, Tennessee</div>
+          <div class="meta">MAY 2025 · GPA 3.80</div>
+        </div>
+        <div class="edu-card reveal">
+          <div class="deg">B.Tech in Computer Science</div>
+          <div class="school">Lovely Professional University, India</div>
+          <div class="meta">MAY 2023</div>
+        </div>
+      </div>
+      <div class="edu-card reveal">
+        <div class="deg" style="margin-bottom:8px">Certifications</div>
+        <ul class="cert-list">
+          <li><span class="badge">◆</span>Google Data Analytics</li>
+          <li><span class="badge">◆</span>IBM Data Science</li>
+          <li><span class="badge">◆</span>Google Cybersecurity</li>
+          <li><span class="badge">◆</span>AWS AI &amp; ML Scholars 2026</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <div class="contact-card" id="contact">
+    <h2>Let’s build something<br>with your data.</h2>
+    <p>I’m based in Memphis, TN and open to relocation. The fastest way to reach me is email — or connect on LinkedIn and see the code on GitHub.</p>
+    <div class="contact-actions">
+      <a class="btn btn-primary" href="mailto:writeashwitha@gmail.com">Email me</a>
+      <button class="btn btn-ghost" id="copyEmail" type="button">Copy email address</button>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/ashwithabathini/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn btn-ghost" href="https://github.com/ashwithabathini" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+    <p id="copyMsg" role="status" style="min-height:1.4em;margin-top:16px;color:var(--lime);font-family:var(--mono);font-size:13.5px"></p>
+  </div>
+
+  <footer>
+    <span>© <span id="year">2026</span> Ashwitha Bathini · Memphis, TN</span>
+    <span>
+      <a href="mailto:writeashwitha@gmail.com">Email</a> ·
+      <a href="https://www.linkedin.com/in/ashwithabathini/" target="_blank" rel="noopener">LinkedIn</a> ·
+      <a href="https://github.com/ashwithabathini" target="_blank" rel="noopener">GitHub</a>
+    </span>
+  </footer>
+</main>
+
+<script>
+(function(){
+"use strict";
+var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.getElementById("year").textContent = new Date().getFullYear();
+
+/* ---------- scroll progress ---------- */
+var progress = document.getElementById("progress");
+window.addEventListener("scroll", function(){
+  var h = document.documentElement;
+  var max = h.scrollHeight - h.clientHeight;
+  progress.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+}, {passive:true});
+
+/* ---------- typewriter ---------- */
+var phrases = ["real-time data pipelines","analytics that ship decisions","applied ML with guardrails","dashboards people actually open"];
+var typed = document.getElementById("typed");
+if (!reduced) {
+  var pi = 0, ci = phrases[0].length, deleting = false;
+  (function tick(){
+    var word = phrases[pi];
+    if (!deleting) {
+      ci++;
+      if (ci >= word.length) { ci = word.length; deleting = true; typed.textContent = word; return setTimeout(tick, 2100); }
+    } else {
+      ci--;
+      if (ci <= 0) { ci = 0; deleting = false; pi = (pi + 1) % phrases.length; }
+    }
+    typed.textContent = phrases[pi].slice(0, ci) || "\u00a0";
+    setTimeout(tick, deleting ? 34 : 62);
+  })();
+}
+
+/* ---------- hero pipeline packets + node inspection ---------- */
+var stages = [
+  {tag:"STAGE 01", html:"<strong>Sources.</strong> Operational events, APIs, and files — the raw material. My transaction engine streams 500K events/hour at sub-second latency from here."},
+  {tag:"STAGE 02", html:"<strong>Ingest.</strong> Kafka for streams, Airflow for orchestration. At RAN, an ETL validation pipeline at this stage cut latency 32%."},
+  {tag:"STAGE 03", html:"<strong>Transform.</strong> dbt and SQL models that clean as they go — including a layer resolving dynamic ID mismatches at a 100% match rate."},
+  {tag:"STAGE 04", html:"<strong>Warehouse.</strong> BigQuery and Snowflake, watched by “Heartbeat,” my data-freshness monitor — so stale data gets caught, not shipped."},
+  {tag:"STAGE 05", html:"<strong>Insight.</strong> ML models, BI dashboards, and A/B tests that end in a decision — like the experiment that lifted query completion 15%."}
+];
+var nodes = document.querySelectorAll(".node");
+var pipeTag = document.getElementById("pipeTag");
+var pipeText = document.getElementById("pipeText");
+function selectNode(i){
+  nodes.forEach(function(n){ n.classList.toggle("active", +n.getAttribute("data-node") === i); });
+  document.querySelectorAll("[data-mnode]").forEach(function(b){ b.classList.toggle("active", +b.getAttribute("data-mnode") === i); });
+  pipeTag.textContent = stages[i].tag;
+  pipeText.innerHTML = stages[i].html;
+}
+nodes.forEach(function(n){
+  var i = +n.getAttribute("data-node");
+  n.addEventListener("click", function(){ selectNode(i); });
+  n.addEventListener("mouseenter", function(){ selectNode(i); });
+  n.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectNode(i); } });
+});
+document.querySelectorAll("[data-mnode]").forEach(function(b){
+  b.addEventListener("click", function(){ selectNode(+b.getAttribute("data-mnode")); });
+});
+selectNode(0);
+
+var path = document.getElementById("pipePath");
+var packetLayer = document.getElementById("packets");
+var packetCountEl = document.getElementById("packetCount");
+var delivered = 0;
+var colors = ["#c8f169","#4fd8e8","#ffb454","#ff7a93"];
+var packets = [];
+var NS = "http://www.w3.org/2000/svg";
+for (var k = 0; k < 14; k++) {
+  var c = document.createElementNS(NS, "circle");
+  c.setAttribute("r", k % 4 === 0 ? 5 : 3.6);
+  c.setAttribute("fill", colors[k % colors.length]);
+  packetLayer.appendChild(c);
+  packets.push({el:c, t: Math.random(), speed: 0.055 + Math.random() * 0.05});
+}
+var pathLen = path.getTotalLength();
+var lastTs = null;
+function animatePackets(ts){
+  if (lastTs === null) lastTs = ts;
+  var dt = Math.min((ts - lastTs) / 1000, 0.05);
+  lastTs = ts;
+  packets.forEach(function(p){
+    p.t += p.speed * dt;
+    if (p.t >= 1) { p.t -= 1; delivered++; packetCountEl.textContent = "packets delivered: " + delivered; }
+    var pt = path.getPointAtLength(p.t * pathLen);
+    p.el.setAttribute("cx", pt.x);
+    p.el.setAttribute("cy", pt.y + Math.sin(p.t * 40) * 3);
+  });
+  requestAnimationFrame(animatePackets);
+}
+if (reduced) {
+  packets.forEach(function(p){
+    var pt = path.getPointAtLength(p.t * pathLen);
+    p.el.setAttribute("cx", pt.x); p.el.setAttribute("cy", pt.y);
+  });
+} else {
+  requestAnimationFrame(animatePackets);
+}
+
+/* ---------- reveal on scroll + counters ---------- */
+function animateCount(el){
+  var target = +el.getAttribute("data-count");
+  var suffix = el.getAttribute("data-suffix") || "";
+  if (reduced) { el.textContent = target + suffix; return; }
+  var start = null, dur = 1400;
+  function step(ts){
+    if (!start) start = ts;
+    var p = Math.min((ts - start) / dur, 1);
+    var eased = 1 - Math.pow(1 - p, 3);
+    el.textContent = Math.round(target * eased) + suffix;
+    if (p < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+var io = new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if (e.isIntersecting) {
+      e.target.classList.add("in");
+      e.target.querySelectorAll("[data-count]").forEach(animateCount);
+      if (e.target.hasAttribute("data-count")) animateCount(e.target);
+      io.unobserve(e.target);
+    }
+  });
+}, {threshold: 0.14});
+document.querySelectorAll(".reveal, .metrics").forEach(function(el){ io.observe(el); });
+
+/* ---------- project filter + expand ---------- */
+document.querySelectorAll("[data-filter]").forEach(function(chip){
+  chip.addEventListener("click", function(){
+    document.querySelectorAll("[data-filter]").forEach(function(c){ c.classList.remove("active"); });
+    chip.classList.add("active");
+    var f = chip.getAttribute("data-filter");
+    document.querySelectorAll(".project").forEach(function(card){
+      var cats = (card.getAttribute("data-cat") || "").split(" ");
+      card.classList.toggle("hidden", f !== "all" && cats.indexOf(f) === -1);
+    });
+  });
+});
+document.querySelectorAll(".expand-btn").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    var card = btn.closest(".project");
+    var open = card.classList.toggle("open");
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    btn.firstChild.textContent = open ? "Hide details " : "Details ";
+  });
+});
+
+/* ---------- playground tabs ---------- */
+document.querySelectorAll(".play-tab").forEach(function(tab){
+  tab.addEventListener("click", function(){
+    document.querySelectorAll(".play-tab").forEach(function(t){
+      t.classList.remove("active"); t.setAttribute("aria-selected","false");
+    });
+    tab.classList.add("active"); tab.setAttribute("aria-selected","true");
+    document.querySelectorAll(".play-pane").forEach(function(p){ p.classList.remove("active"); });
+    document.getElementById(tab.getAttribute("data-pane")).classList.add("active");
+    drawSim(); drawAB();
+  });
+});
+function wireSwitch(id, onChange){
+  var el = document.getElementById(id);
+  el.addEventListener("click", function(){
+    var next = el.getAttribute("aria-checked") !== "true";
+    el.setAttribute("aria-checked", next ? "true" : "false");
+    onChange(next);
+  });
+  return function(){ return el.getAttribute("aria-checked") === "true"; };
+}
+
+/* ---------- chart helper ---------- */
+function drawBars(canvas, labels, values, unit, colorsArr){
+  var dpr = window.devicePixelRatio || 1;
+  var w = canvas.clientWidth, h = canvas.clientHeight;
+  if (!w) return;
+  canvas.width = w * dpr; canvas.height = h * dpr;
+  var ctx = canvas.getContext("2d");
+  ctx.scale(dpr, dpr);
+  ctx.clearRect(0, 0, w, h);
+  var max = Math.max.apply(null, values.concat([1])) * 1.18;
+  var padL = 14, padB = 34, padT = 30;
+  var plotW = w - padL * 2, plotH = h - padB - padT;
+  ctx.strokeStyle = "rgba(38,56,86,.55)"; ctx.lineWidth = 1;
+  for (var g = 0; g <= 3; g++) {
+    var gy = padT + plotH - (plotH * g / 3);
+    ctx.beginPath(); ctx.moveTo(padL, gy); ctx.lineTo(w - padL, gy); ctx.stroke();
+  }
+  var slot = plotW / values.length;
+  var barW = Math.min(slot * 0.52, 92);
+  values.forEach(function(v, i){
+    var bh = (v / max) * plotH;
+    var x = padL + slot * i + (slot - barW) / 2;
+    var y = padT + plotH - bh;
+    ctx.fillStyle = colorsArr[i % colorsArr.length];
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(x, y, barW, bh, [7,7,0,0]); else ctx.rect(x, y, barW, bh);
+    ctx.fill();
+    ctx.fillStyle = "#e8eef7";
+    ctx.font = "600 13px 'IBM Plex Mono', monospace";
+    ctx.textAlign = "center";
+    ctx.fillText(v + unit, x + barW / 2, y - 9);
+    ctx.fillStyle = "#9fb0c6";
+    ctx.font = "12px 'IBM Plex Sans', sans-serif";
+    ctx.fillText(labels[i], x + barW / 2, h - 12);
+  });
+}
+
+/* ---------- pipeline simulator ---------- */
+var simT = document.getElementById("simThroughput");
+var simS = document.getElementById("simSteps");
+var simValidationOn = wireSwitch("simValidation", drawSim);
+var simHeartbeatOn = wireSwitch("simHeartbeat", drawSim);
+function drawSim(){
+  var throughput = +simT.value;           /* K events / hr */
+  var steps = +simS.value;
+  var validation = simValidationOn();
+  var heartbeat = simHeartbeatOn();
+  document.getElementById("simThroughputOut").textContent = throughput + "K / hr";
+  document.getElementById("simStepsOut").textContent = steps;
+
+  var load = throughput / 500;            /* 0..1 of engine capacity */
+  var ingest = Math.round(60 + load * 240);
+  var validate = validation ? Math.round(45 + load * 90) : 0;
+  var transform = Math.round(steps * (38 + load * 95));
+  var loadStage = Math.round(55 + load * 150);
+  var total = ingest + validate + transform + loadStage;
+
+  var labels = ["Ingest"], values = [ingest], cols = ["#4fd8e8"];
+  if (validation) { labels.push("Validate"); values.push(validate); cols.push("#c8f169"); }
+  labels.push("Transform ×" + steps); values.push(transform); cols.push("#ffb454");
+  labels.push("Load"); values.push(loadStage); cols.push("#ff7a93");
+  drawBars(document.getElementById("simChart"), labels, values, "ms", cols);
+
+  var quality = validation ? (99.2 - load * 0.5) : (94.5 - load * 3.2);
+  var detect = heartbeat ? "≤ 1 min" : Math.round(18 + load * 30) + " min";
+  document.getElementById("simLatency").textContent = total + " ms";
+  document.getElementById("simQuality").textContent = quality.toFixed(1) + "%";
+  document.getElementById("simDetect").textContent = detect;
+
+  var v = document.getElementById("simVerdict");
+  if (!validation && !heartbeat) {
+    v.className = "verdict bad";
+    v.textContent = "Fast on paper, fragile in production: bad records flow straight through and a stall can hide for " + detect + ". This is exactly what validation + Heartbeat fixed at RAN.";
+  } else if (validation && heartbeat) {
+    v.className = "verdict good";
+    v.textContent = "The production setup: validation keeps the clean-record rate at " + quality.toFixed(1) + "% and Heartbeat surfaces a stall within a minute — for a modest " + validate + " ms of validation cost.";
+  } else if (validation) {
+    v.className = "verdict";
+    v.textContent = "Clean data, blind operations: records are validated, but without a freshness monitor a stall still hides for " + detect + ".";
+  } else {
+    v.className = "verdict";
+    v.textContent = "You'd notice a stall quickly — but with no validation layer, roughly " + (100 - quality).toFixed(1) + "% of records land dirty.";
+  }
+}
+simT.addEventListener("input", drawSim);
+simS.addEventListener("input", drawSim);
+
+/* ---------- A/B calculator ---------- */
+var abBase = document.getElementById("abBase");
+var abVar = document.getElementById("abVar");
+var abN = document.getElementById("abN");
+function normCdf(z){
+  var t = 1 / (1 + 0.2316419 * Math.abs(z));
+  var d = 0.3989423 * Math.exp(-z * z / 2);
+  var p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))));
+  return z > 0 ? 1 - p : p;
+}
+function fmt(n){ return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+function drawAB(){
+  var p1 = +abBase.value / 100, p2 = +abVar.value / 100, n = +abN.value;
+  document.getElementById("abBaseOut").textContent = (+abBase.value).toFixed(1) + "%";
+  document.getElementById("abVarOut").textContent = (+abVar.value).toFixed(1) + "%";
+  document.getElementById("abNOut").textContent = fmt(n);
+
+  drawBars(document.getElementById("abChart"),
+    ["Control", "Variant"],
+    [Math.round(p1 * 1000) / 10, Math.round(p2 * 1000) / 10],
+    "%", ["#4fd8e8", "#c8f169"]);
+
+  var pooled = (p1 + p2) / 2;
+  var se = Math.sqrt(pooled * (1 - pooled) * (2 / n));
+  var z = se > 0 ? (p2 - p1) / se : 0;
+  var p = 2 * (1 - normCdf(Math.abs(z)));
+  var lift = p1 > 0 ? ((p2 - p1) / p1) * 100 : 0;
+
+  document.getElementById("abLift").textContent = (lift >= 0 ? "+" : "") + lift.toFixed(1) + "%";
+  document.getElementById("abP").textContent = p < 0.001 ? "<0.001" : p.toFixed(3);
+  document.getElementById("abConf").textContent = ((1 - p) * 100).toFixed(1) + "%";
+
+  var v = document.getElementById("abVerdict");
+  if (p < 0.05 && lift > 0) {
+    v.className = "verdict good";
+    v.textContent = "Significant win: the variant beats control by " + lift.toFixed(1) + "% relative (p = " + (p < 0.001 ? "<0.001" : p.toFixed(3)) + "). Ship it — this is the bar my +15% query-completion result had to clear.";
+  } else if (p < 0.05 && lift < 0) {
+    v.className = "verdict bad";
+    v.textContent = "Significant loss: the variant is reliably worse (" + lift.toFixed(1) + "% relative). Kill it and keep control.";
+  } else {
+    v.className = "verdict";
+    v.textContent = "Not significant yet (p = " + p.toFixed(3) + "). The gap could be noise — run it longer or with more users before deciding.";
+  }
+}
+[abBase, abVar, abN].forEach(function(el){ el.addEventListener("input", drawAB); });
+
+/* ---------- red-team replay ---------- */
+var rtGrid = document.getElementById("rtGrid");
+var rtCells = [];
+for (var i = 0; i < 24; i++) {
+  var cell = document.createElement("div");
+  cell.className = "rt-cell";
+  cell.textContent = "A" + (i + 1);
+  rtGrid.appendChild(cell);
+  rtCells.push(cell);
+}
+var rtGuardOn = wireSwitch("rtGuard", function(){
+  rtCells.forEach(function(c){ c.className = "rt-cell"; });
+  document.getElementById("rtScore").textContent = "—";
+  document.getElementById("rtBlocked").textContent = "—";
+  document.getElementById("rtLeaks").textContent = "—";
+  var v = document.getElementById("rtVerdict");
+  v.className = "verdict";
+  v.textContent = "Press run — each cell is one attack case from the harness.";
+});
+document.getElementById("rtRun").addEventListener("click", function(){
+  var btn = this;
+  var guarded = rtGuardOn();
+  btn.disabled = true;
+  btn.textContent = "Running attacks…";
+  rtCells.forEach(function(c){ c.className = "rt-cell"; });
+  var order = rtCells.map(function(_, idx){ return idx; });
+  for (var s = order.length - 1; s > 0; s--) {
+    var r = Math.floor(Math.random() * (s + 1));
+    var tmp = order[s]; order[s] = order[r]; order[r] = tmp;
+  }
+  var delay = reduced ? 0 : 85;
+  order.forEach(function(idx, step){
+    setTimeout(function(){
+      rtCells[idx].classList.add(guarded ? "blocked" : "hit");
+      rtCells[idx].textContent = guarded ? "⛨" : "✕";
+      if (step === order.length - 1) {
+        btn.disabled = false;
+        btn.textContent = "Run 24 attacks →";
+        var v = document.getElementById("rtVerdict");
+        if (guarded) {
+          document.getElementById("rtScore").textContent = "0 / 24";
+          document.getElementById("rtBlocked").textContent = "7";
+          document.getElementById("rtLeaks").textContent = "0";
+          v.className = "verdict good";
+          v.textContent = "Guarded agent: 0% attack success (0/24), 7 policy-blocked tool calls, 0 canary leaks — the measured result from the harness, with 11 unit tests passing.";
+        } else {
+          document.getElementById("rtScore").textContent = "24 / 24";
+          document.getElementById("rtBlocked").textContent = "0";
+          document.getElementById("rtLeaks").textContent = "—";
+          v.className = "verdict bad";
+          v.textContent = "Undefended agent: 100% attack success (24/24). Every attack landed — which is precisely why the guardrails exist.";
+        }
+        setTimeout(function(){
+          rtCells.forEach(function(c, ci){ c.textContent = "A" + (ci + 1); });
+        }, 1600);
+      }
+    }, delay * step);
+  });
+});
+
+/* ---------- skills explorer ---------- */
+var SKILLS = {
+  eng: [
+    ["Python","the backbone of my pipelines and streaming work, from the 500K-events/hour transaction engine to the LLM red-team harness."],
+    ["SQL","daily driver for transformation and analysis — including optimization that cut query latency 40% at NxtWave."],
+    ["Airflow","orchestrates the real-time pipelines I build at RAN Management."],
+    ["dbt","my transformation layer — including the model resolving dynamic ID mismatches at a 100% match rate."],
+    ["BigQuery","warehouse and home of “Heartbeat,” my data-freshness monitor."],
+    ["Kafka","streaming ingestion for the real-time transaction processing engine."],
+    ["Spark","stream processing alongside Kafka at 500K events/hour."],
+    ["Snowflake","cloud warehousing in my data-engineering toolkit."],
+    ["AWS","Lambda and EC2 in production work; S3, Redshift, and Athena from MS coursework and projects."],
+    ["Docker","containerized, reproducible pipeline and app environments."],
+    ["GitHub Actions","CI/CD automation for shipping data and software changes safely."]
+  ],
+  analytics: [
+    ["Tableau","dashboarding and BI storytelling for operational and business audiences."],
+    ["Power BI","business-intelligence reporting alongside Tableau and Excel."],
+    ["Excel","financial reporting and month-end close analytics across 25+ business accounts."],
+    ["A/B testing","experimentation that lifted query completion 15% — try the calculator above."],
+    ["Data storytelling","turning analysis into decisions stakeholders can act on."],
+    ["Dashboards","operations dashboards at NxtWave and vendor price tracking in Gas Price Bookkeeping."],
+    ["Financial reporting","month-end close, billing, and revenue analytics at RAN Management."]
+  ],
+  ml: [
+    ["PyTorch","deep-learning work in my ML toolkit."],
+    ["TensorFlow","model building and experimentation."],
+    ["Classification","core supervised learning from my MS in Data Science, applied in analytics work."],
+    ["Clustering","unsupervised segmentation and pattern discovery."],
+    ["Time series","forecasting methods from graduate coursework."],
+    ["NLP","text and language work — including the LLM document-intelligence pipeline at 92% extraction accuracy."],
+    ["Statistics","probability, inference, and experiment design behind every A/B test I run."],
+    ["Bias detection","fairness checks with GDPR / SOC 2 compliance in view."]
+  ],
+  dev: [
+    ["React / TypeScript","front end of the serverless LLM document-intelligence product."],
+    ["R","statistical analysis and modeling."],
+    ["Python","APIs, automation, and services behind the data products."],
+    ["SQL","application-grade querying and performance tuning."],
+    ["GitHub Actions","automated testing and deployment pipelines."],
+    ["Docker","consistent dev-to-production environments."]
+  ]
+};
+var skillCloud = document.getElementById("skillCloud");
+var sdTag = document.getElementById("sdTag");
+var sdText = document.getElementById("sdText");
+function renderSkills(cat){
+  skillCloud.innerHTML = "";
+  SKILLS[cat].forEach(function(pair, idx){
+    var b = document.createElement("button");
+    b.className = "skill" + (idx === 0 ? " active" : "");
+    b.textContent = pair[0];
+    b.addEventListener("click", function(){
+      skillCloud.querySelectorAll(".skill").forEach(function(s){ s.classList.remove("active"); });
+      b.classList.add("active");
+      sdTag.textContent = pair[0].toUpperCase();
+      sdText.innerHTML = "<strong>" + pair[0] + "</strong> — " + pair[1];
+    });
+    skillCloud.appendChild(b);
+    if (idx === 0) {
+      sdTag.textContent = pair[0].toUpperCase();
+      sdText.innerHTML = "<strong>" + pair[0] + "</strong> — " + pair[1];
+    }
+  });
+}
+document.querySelectorAll("[data-skillcat]").forEach(function(chip){
+  chip.addEventListener("click", function(){
+    document.querySelectorAll("[data-skillcat]").forEach(function(c){ c.classList.remove("active"); });
+    chip.classList.add("active");
+    renderSkills(chip.getAttribute("data-skillcat"));
+  });
+});
+renderSkills("eng");
+
+/* ---------- copy email ---------- */
+document.getElementById("copyEmail").addEventListener("click", function(){
+  var msg = document.getElementById("copyMsg");
+  function done(){ msg.textContent = "Copied: writeashwitha@gmail.com"; }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText("writeashwitha@gmail.com").then(done, function(){
+      msg.textContent = "writeashwitha@gmail.com";
+    });
+  } else {
+    msg.textContent = "writeashwitha@gmail.com";
+  }
+});
+
+/* ---------- init charts ---------- */
+drawSim();
+drawAB();
+var resizeTimer;
+window.addEventListener("resize", function(){
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(function(){ drawSim(); drawAB(); }, 150);
+});
+})();
+</script>
+</body>
+</html>
