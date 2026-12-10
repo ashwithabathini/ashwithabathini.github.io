@@ -215,6 +215,20 @@ h2{font-family:var(--display);font-weight:800;letter-spacing:-.03em;font-size:cl
 }
 .expand-btn .arr{transition:transform .3s;display:inline-block}
 .project.open .expand-btn .arr{transform:rotate(180deg)}
+.project.featured{grid-column:1/-1;background:linear-gradient(135deg,#12233d,#0d1524 58%);border-color:var(--line2)}
+.project.featured h3{font-size:clamp(26px,3.6vw,34px)}
+.project.featured>p{max-width:920px;font-size:16.5px}
+.project.featured.open .detail{max-height:560px}
+.featured-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:22px}
+.featured-metric{background:rgba(7,11,18,.55);padding:18px 20px}
+.featured-metric .v{font-family:var(--display);font-weight:800;font-size:clamp(26px,3.6vw,38px);letter-spacing:-.03em;color:var(--lime);line-height:1}
+.featured-metric:nth-child(2) .v{color:var(--cyan)}
+.featured-metric:nth-child(3) .v{color:var(--amber)}
+.featured-metric .k{color:var(--muted);font-size:13px;font-family:var(--mono);margin-top:8px;line-height:1.45}
+.project-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:6px}
+.project-link{display:inline-flex;align-items:center;gap:8px;color:var(--lime);font-weight:700;font-size:14.5px;text-decoration:none;padding:10px 4px;min-height:42px}
+.project-link:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:640px){.featured-metrics{grid-template-columns:1fr}.featured-metric{display:flex;align-items:baseline;gap:14px}.featured-metric .k{margin-top:0}}
 
 /* ---------- playground ---------- */
 .play-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
@@ -503,6 +517,29 @@ footer a:hover{color:var(--lime)}
     </div>
 
     <div class="projects">
+      <article class="project featured" data-cat="pipelines analytics">
+        <span class="cat">Featured · Data Engineering · Analytics</span>
+        <h3>Urban Mobility Analytics Platform</h3>
+        <p>End-to-end analytics platform over 18.3M real NYC Citi Bike trips — Python ingestion with checksum logging, dbt star-schema warehouse (8 models, 21 data tests), data-quality suite, ML demand forecasting beating the seasonal baseline MAE by 48%, a powered A/B test design with statistical readout, and a BI dashboard with Tableau-ready extracts. Airflow DAG orchestration and GitHub Actions CI.</p>
+        <div class="featured-metrics" aria-label="Key results">
+          <div class="featured-metric"><div class="v">18.3M</div><div class="k">real Citi Bike trips</div></div>
+          <div class="featured-metric"><div class="v">29/29</div><div class="k">dbt tests passing</div></div>
+          <div class="featured-metric"><div class="v">−48%</div><div class="k">forecast MAE vs baseline</div></div>
+        </div>
+        <div class="detail"><div class="detail-inner"><ul>
+          <li><strong>Python ingestion</strong> with checksum logging into a layered warehouse</li>
+          <li><strong>dbt star schema</strong> — 8 models and 21 data tests, 29/29 passing</li>
+          <li><strong>ML demand forecasting</strong> with MAE 48% better than the seasonal baseline</li>
+          <li>Powered <strong>A/B test design</strong> with statistical readout, plus a BI dashboard with Tableau-ready extracts</li>
+          <li>Orchestrated with an <strong>Airflow DAG</strong> and checked by <strong>GitHub Actions CI</strong></li>
+        </ul></div></div>
+        <div class="tags"><span class="tagchip">Python</span><span class="tagchip">SQL</span><span class="tagchip">dbt</span><span class="tagchip">Airflow</span><span class="tagchip">DuckDB</span><span class="tagchip">scikit-learn</span><span class="tagchip">Data quality</span><span class="tagchip">A/B testing</span></div>
+        <div class="project-actions">
+          <button class="expand-btn" aria-expanded="false">Details <span class="arr">▾</span></button>
+          <a class="project-link" href="https://github.com/ashwithabathini/urban-mobility-analytics-platform" target="_blank" rel="noopener">View on GitHub ↗</a>
+        </div>
+      </article>
+
       <article class="project" data-cat="ml">
         <span class="cat">LLM Safety · Evaluation</span>
         <h3>LLM Red Team Evaluation Harness</h3>
