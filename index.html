@@ -22,7 +22,7 @@
   --mono:"IBM Plex Mono",ui-monospace,monospace;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overflow-x:clip}
 body{
   margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);
   font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased;
@@ -198,11 +198,12 @@ h2{font-family:var(--display);font-weight:800;letter-spacing:-.03em;font-size:cl
 .project .cat{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--cyan)}
 .project h3{font-family:var(--display);font-size:22px;font-weight:700;letter-spacing:-.02em;margin:10px 0 8px;line-height:1.25}
 .project p{color:var(--muted);margin:0;font-size:15.5px}
-.project .big-stat{display:flex;align-items:baseline;gap:10px;margin:20px 0 4px}
-.project .big-stat .v{font-family:var(--display);font-weight:800;font-size:38px;letter-spacing:-.03em;color:var(--lime);line-height:1}
+.project .big-stat{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin:20px 0 4px;min-width:0}
+.project .big-stat .v{font-family:var(--display);font-weight:800;font-size:clamp(30px,9vw,38px);letter-spacing:-.03em;color:var(--lime);line-height:1;min-width:0;overflow-wrap:anywhere}
 .project .big-stat .k{color:var(--faint);font-size:13px;font-family:var(--mono)}
 .project .detail{max-height:0;overflow:hidden;transition:max-height .45s ease}
 .project.open .detail{max-height:340px}
+.project.tall.open .detail{max-height:560px}
 .project .detail-inner{border-top:1px dashed var(--line2);margin-top:16px;padding-top:16px}
 .project .detail ul{margin:0;padding-left:18px;color:var(--muted);font-size:15px}
 .project .detail li{margin:5px 0}
@@ -537,6 +538,27 @@ footer a:hover{color:var(--lime)}
         <div class="project-actions">
           <button class="expand-btn" aria-expanded="false">Details <span class="arr">▾</span></button>
           <a class="project-link" href="https://github.com/ashwithabathini/urban-mobility-analytics-platform" target="_blank" rel="noopener">View on GitHub ↗</a>
+        </div>
+      </article>
+
+      <article class="project tall" data-cat="ml analytics">
+        <span class="cat">LLM Evaluation · Statistics</span>
+        <h3>LLM Judge Reliability Lab</h3>
+        <p>Tiny rebuild of Microsoft's published LLM-as-a-judge reliability study — 90 synthetic agent conversations with ground truth by construction, 27,000 judgments measuring temp-0 verdict flip rates (11–15%), inter-judge agreement (78% binary vs 42% exact-Likert), objective vs nuanced metric alignment (89.1% vs 82.8%), self-bias, and a mitigations stack lifting accuracy from 88.1% to 95.8%. Simulated judges, clearly labelled; methodology and statistics real.</p>
+        <div class="big-stat"><span class="v">88.1%→95.8%</span><span class="k">accuracy with<br>mitigations stack</span></div>
+        <div class="detail"><div class="detail-inner"><ul>
+          <li><strong>27,000 judgments</strong> over 90 synthetic conversations with ground truth by construction</li>
+          <li>Identical inputs at temperature 0 flip pass/fail verdicts <strong>11–15%</strong> of the time</li>
+          <li>Inter-judge agreement: <strong>78% binary</strong> vs <strong>42% exact-Likert</strong> (Cohen's κ, bootstrap CIs)</li>
+          <li>Objective metrics align at <strong>89.1%</strong>, nuanced at <strong>82.8%</strong> — plus measured self-bias toward own-family agents</li>
+          <li>Mitigations stack: single judge <strong>88.1%</strong> → ensemble → median-of-5 → binary-rubric ensemble <strong>95.8%</strong></li>
+          <li>Simulated judges, clearly labelled — the methodology and statistics are real; <strong>10/10 tests</strong> passing with CI</li>
+        </ul></div></div>
+        <div class="tags"><span class="tagchip">Python</span><span class="tagchip">LLM evaluation</span><span class="tagchip">Statistics</span><span class="tagchip">Cohen's kappa</span><span class="tagchip">Bootstrap</span><span class="tagchip">pytest</span></div>
+        <div class="project-actions">
+          <button class="expand-btn" aria-expanded="false">Details <span class="arr">▾</span></button>
+          <a class="project-link" href="https://github.com/ashwithabathini/llm-judge-reliability-lab" target="_blank" rel="noopener">View on GitHub ↗</a>
+          <a class="project-link" href="https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/evaluating-ai-agents-can-llm%e2%80%91as%e2%80%91a%e2%80%91judge-evaluators-be-trusted/4480110" target="_blank" rel="noopener">Microsoft's post ↗</a>
         </div>
       </article>
 
