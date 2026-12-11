@@ -562,6 +562,26 @@ footer a:hover{color:var(--lime)}
         </div>
       </article>
 
+      <article class="project tall" data-cat="pipelines analytics">
+        <span class="cat">Data Quality · Statistics</span>
+        <h3>Data Canary</h3>
+        <p>Tiny rebuild of Netflix's Data Canary system for validating data changes before they ship — control vs canary slices of real NYC Citi Bike data, statistical check battery (KS, chi-square, join-match, duplicates) with Benjamini-Hochberg correction and a PASS/WARN/BLOCK gate, plus SPRT sequential testing. Structural bugs BLOCK at 1% corruption; month-apart baselines false-BLOCK 72% from seasonal drift — the same reason Netflix uses a same-traffic baseline.</p>
+        <div class="big-stat"><span class="v">100%</span><span class="k">BLOCK at 1%<br>structural corruption</span></div>
+        <div class="detail"><div class="detail-inner"><ul>
+          <li>Structural bugs — schema rename, duplicates, dropped partition, join-key corruption — <strong>BLOCK at just 1% corruption, 100% of the time</strong></li>
+          <li><strong>0% false BLOCK</strong> on no-change data (96% PASS)</li>
+          <li><strong>SPRT sequential testing</strong> decides a clear regression on ~2× fewer samples (750 vs 1,552 fixed-horizon)</li>
+          <li>Month-apart baselines <strong>false-BLOCK 72%</strong> from natural seasonal drift — why Netflix compares against same-traffic control</li>
+          <li>Corruption injection across schema drift, unit changes, timezone shifts, duplicates and more; <strong>15/15 tests</strong> passing</li>
+        </ul></div></div>
+        <div class="tags"><span class="tagchip">Python</span><span class="tagchip">Data quality</span><span class="tagchip">Statistics</span><span class="tagchip">SPRT</span><span class="tagchip">pytest</span></div>
+        <div class="project-actions">
+          <button class="expand-btn" aria-expanded="false">Details <span class="arr">▾</span></button>
+          <a class="project-link" href="https://github.com/ashwithabathini/data-canary" target="_blank" rel="noopener">View on GitHub ↗</a>
+          <a class="project-link" href="https://medium.com/netflix-techblog/the-data-canary-how-netflix-validates-catalog-metadata-18b699d58e36" target="_blank" rel="noopener">Netflix's post ↗</a>
+        </div>
+      </article>
+
       <article class="project" data-cat="ml">
         <span class="cat">LLM Safety · Evaluation</span>
         <h3>LLM Red Team Evaluation Harness</h3>
