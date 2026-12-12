@@ -601,6 +601,46 @@ footer a:hover{color:var(--lime)}
         </div>
       </article>
 
+      <article class="project tall" data-cat="ml analytics">
+        <span class="cat">Experimentation · Statistics</span>
+        <h3>Trigger-Intensity A/B Evaluation</h3>
+        <p>Tiny rebuild of Amazon's trigger-intensity A/B precision paper — when only triggered observations carry signal, sampling triggers cuts variance 36.5% vs CUPED at 0.1% sampling (paper: 38%), with an honest caveat: bias at that rate depends on the trigger-intensity distribution (−20.9% Beta vs −3.9% bimodal). Seeded simulation, labelled.</p>
+        <div class="big-stat"><span class="v">−36.5%</span><span class="k">variance vs CUPED<br>2,000 reps</span></div>
+        <div class="detail"><div class="detail-inner"><ul>
+          <li>Seeded Monte Carlo — <strong>2,000 products × 2,000 replications</strong> of the paper's response model</li>
+          <li>Sampling <strong>0.1%</strong> of observations cuts variance <strong>36.5% vs CUPED</strong>, bracketing the paper's empirical 38%</li>
+          <li>Full-knowledge trigger regression reaches <strong>48.9%</strong> variance reduction</li>
+          <li>The caveat: at 0.1% sampling, bias is <strong>−20.9%</strong> under a Beta trigger distribution but only <strong>−3.9%</strong> when products are bimodal — check your own trigger distribution before trusting small samples</li>
+          <li>Simulation from the paper's model, clearly labelled; <strong>5/5 tests</strong> passing</li>
+        </ul></div></div>
+        <div class="tags"><span class="tagchip">Python</span><span class="tagchip">A/B testing</span><span class="tagchip">CUPED</span><span class="tagchip">simulation</span><span class="tagchip">pytest</span></div>
+        <div class="project-actions">
+          <button class="expand-btn" aria-expanded="false">Details <span class="arr">▾</span></button>
+          <a class="project-link" href="https://github.com/ashwithabathini/trigger-intensity-ab" target="_blank" rel="noopener">View on GitHub ↗</a>
+          <a class="project-link" href="https://cdn.amazon.science/76/69/94faa3f840c18b60fa948fd0024b/paper-final-draft.pdf" target="_blank" rel="noopener">Amazon's paper ↗</a>
+        </div>
+      </article>
+
+      <article class="project tall" data-cat="ml analytics">
+        <span class="cat">Optimization · Supply Chain</span>
+        <h3>SCOT Inventory Placement</h3>
+        <p>Tiny rebuild of Amazon SCOT's inventory placement on real Walmart M5 data (200 items × 10 stores, 5.25M demand units) — optimized marginal-benefit allocation cuts cost/unit 19.5% vs equal split at the same budget and reaches 89.1% fill at 1.25× budget; it ties proportional allocation at low budgets and wins at high service levels. Costs are simulated proxies, labelled.</p>
+        <div class="big-stat"><span class="v">−19.5%</span><span class="k">cost/unit · 89.1% fill<br>52-week backtest</span></div>
+        <div class="detail"><div class="detail-inner"><ul>
+          <li>Real Walmart <strong>M5 demand</strong> — 200 items × 10 stores, <strong>5.25M demand units</strong> over a 52-week backtest</li>
+          <li>Greedy <strong>marginal-benefit allocation</strong> — the discrete analogue of SCOT's Lagrangian opportunity cost — with regional cross-fill pooling</li>
+          <li>At 1.0× budget: cost/unit <strong>−19.5% vs equal split</strong>, fill rate <strong>75.1% → 79.6%</strong></li>
+          <li>At 1.25× budget: <strong>89.1% fill</strong>; vs proportional allocation it ties at low budgets and wins <strong>−2.9%</strong> on cost at high service levels</li>
+          <li>Demand is real; holding/shortage/transport costs are <strong>simulated proxies</strong>, labelled; <strong>6/6 tests</strong> passing</li>
+        </ul></div></div>
+        <div class="tags"><span class="tagchip">Python</span><span class="tagchip">optimization</span><span class="tagchip">supply chain</span><span class="tagchip">backtesting</span><span class="tagchip">pytest</span></div>
+        <div class="project-actions">
+          <button class="expand-btn" aria-expanded="false">Details <span class="arr">▾</span></button>
+          <a class="project-link" href="https://github.com/ashwithabathini/scot-inventory-placement" target="_blank" rel="noopener">View on GitHub ↗</a>
+          <a class="project-link" href="https://www.amazon.science/latest-news/the-evolution-of-amazons-inventory-planning-system" target="_blank" rel="noopener">Amazon Science ↗</a>
+        </div>
+      </article>
+
       <article class="project" data-cat="ml">
         <span class="cat">LLM Safety · Evaluation</span>
         <h3>LLM Red Team Evaluation Harness</h3>
