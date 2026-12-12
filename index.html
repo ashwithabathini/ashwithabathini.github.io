@@ -641,6 +641,26 @@ footer a:hover{color:var(--lime)}
         </div>
       </article>
 
+      <article class="project tall" data-cat="ml analytics">
+        <span class="cat">Forecasting · Foundation Models</span>
+        <h3>Chronos-3 Text-Steered Forecasting Evaluation</h3>
+        <p>Real evaluation of Amazon's Chronos-3 Tiny (25M, open weights) on Walmart M5 data — zero-shot WAPE 0.344 vs seasonal-naive 0.531 (−35%, no M5 training). Text steering did not help when the event (Thanksgiving) was already in the 365-day context (0.337 → 0.379 level-shift; spike phrasing 0.344) — a measured boundary on when text adds value: novel context vs in-context events. Hand-translated statements, labelled.</p>
+        <div class="big-stat"><span class="v">0.344</span><span class="k">WAPE vs 0.531 · −35% zero-shot<br>text boundary measured</span></div>
+        <div class="detail"><div class="detail-inner"><ul>
+          <li>Amazon's <strong>Chronos-3 Tiny (25M, open weights)</strong>, evaluated for real on Walmart <strong>M5</strong> data</li>
+          <li>Zero-shot <strong>WAPE 0.344</strong> vs <strong>0.531</strong> seasonal-naive — <strong>−35%</strong> with no M5 training</li>
+          <li>Text steering did not help when Thanksgiving was already in the <strong>365-day context</strong>: <strong>0.337 → 0.379</strong> with a level-shift note</li>
+          <li>Spike phrasing hurt far less (<strong>0.344</strong>) — wording matters</li>
+          <li>A measured boundary on when text adds value: <strong>novel context vs in-context events</strong>; hand-translated statements, labelled</li>
+        </ul></div></div>
+        <div class="tags"><span class="tagchip">Python</span><span class="tagchip">time series</span><span class="tagchip">foundation models</span><span class="tagchip">forecasting</span><span class="tagchip">pytest</span></div>
+        <div class="project-actions">
+          <button class="expand-btn" aria-expanded="false">Details <span class="arr">▾</span></button>
+          <a class="project-link" href="https://github.com/ashwithabathini/chronos-text-forecasting" target="_blank" rel="noopener">View on GitHub ↗</a>
+          <a class="project-link" href="https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language" target="_blank" rel="noopener">Amazon Science ↗</a>
+        </div>
+      </article>
+
       <article class="project" data-cat="ml">
         <span class="cat">LLM Safety · Evaluation</span>
         <h3>LLM Red Team Evaluation Harness</h3>
