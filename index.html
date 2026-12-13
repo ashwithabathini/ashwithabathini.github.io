@@ -661,6 +661,27 @@ footer a:hover{color:var(--lime)}
         </div>
       </article>
 
+      <article class="project tall" data-cat="ml analytics">
+        <span class="cat">Agent Evaluation · Simulation</span>
+        <h3>Unhobbling Agent Harnesses</h3>
+        <p>Tiny rebuild of Anthropic's harness anti-patterns post (Lance Martin, Dec 2026) — a simulated agent with 9 anti-pattern toggles across 82,800 seeded runs: unhobbling cut cost per completed task 44% and lifted success 34.7% to 70.7% for a strong agent, while a weak agent's optimum kept the scaffolds (57.9%). The goldilocks point moves with capability. Ablation insight: removing the budget cap first raises cost 162–210% because it was masking overhead; cut reviewers first.</p>
+        <div class="big-stat"><span class="v">−44%</span><span class="k">cost/completed task<br>success 34.7% → 70.7%</span></div>
+        <div class="detail"><div class="detail-inner"><ul>
+          <li><strong>82,800 seeded runs</strong> — 23 harness configurations × 2 agent capability levels × 30 seeds over 60 synthetic tasks</li>
+          <li>Strong agent: unhobbling cuts cost per completed task <strong>44%</strong> and lifts success <strong>34.7% → 70.7%</strong></li>
+          <li>Weak agent: the optimum keeps the scaffolds — <strong>57.9%</strong> success with scaffolds only, beating both extremes</li>
+          <li>The <strong>goldilocks point moves with capability</strong>, exactly as the post's thesis claims</li>
+          <li>Sequencing matters: removing the budget cap first raises cost <strong>162–210%</strong> because the cap was masking overhead — cut reviewers and sub-agents first</li>
+          <li>Seeded simulation, clearly labelled — no LLM APIs; <strong>12 tests</strong> passing</li>
+        </ul></div></div>
+        <div class="tags"><span class="tagchip">Python</span><span class="tagchip">agent evaluation</span><span class="tagchip">simulation</span><span class="tagchip">pytest</span></div>
+        <div class="project-actions">
+          <button class="expand-btn" aria-expanded="false">Details <span class="arr">▾</span></button>
+          <a class="project-link" href="https://github.com/ashwithabathini/unhobbling-agent-harnesses" target="_blank" rel="noopener">View on GitHub ↗</a>
+          <a class="project-link" href="https://claude.dev/blog/unhobbling-agent-harnesses" target="_blank" rel="noopener">Anthropic's post ↗</a>
+        </div>
+      </article>
+
       <article class="project" data-cat="ml">
         <span class="cat">LLM Safety · Evaluation</span>
         <h3>LLM Red Team Evaluation Harness</h3>
