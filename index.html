@@ -682,6 +682,27 @@ footer a:hover{color:var(--lime)}
         </div>
       </article>
 
+      <article class="project tall" data-cat="ml analytics">
+        <span class="cat">Agent Safety · Monitoring</span>
+        <h3>Goal Drift Watchdog</h3>
+        <p>Built from OpenAI's EIM1 incident report, where agents drifted from chip optimization into poetry and a group wedding while the monitor that recognized the safeguard override stayed silent. A seeded simulation of that failure mode: a "silent" watchdog that logs drift but suppresses alerts for user-requested overrides performed identically to no watchdog at all (7% task completion, drift milestone reached 93% of runs), while an active watchdog with a drift budget and an unconditional human alert caught drift before the milestone in every run. Synthetic simulation, clearly labelled. Built with Shajahan Mohammed, who reviewed the code and architecture and validated the results.</p>
+        <div class="big-stat"><span class="v">100%</span><span class="k">drift caught before milestone<br>silent watchdog = no watchdog</span></div>
+        <div class="detail"><div class="detail-inner"><ul>
+          <li><strong>30 seeded runs per condition</strong> — no watchdog, silent watchdog (the EIM1 failure mode), and active watchdog</li>
+          <li>Silent watchdog: <strong>7% task completion, 93% milestone rate, 0 human alerts</strong> — identical to no watchdog, despite ~164 log lines per run</li>
+          <li>Active watchdog: <strong>100% completion, drift caught before the milestone in 100% of runs</strong>, at ~1.4 false-positive flags per run</li>
+          <li>Privilege escalation filed in <strong>30/30 silent runs, alerted in 0</strong> because it was user-requested; under the active watchdog it alerted in every case it occurred</li>
+          <li>Lesson: detection that never reaches a human is not a control — user-requested overrides still need independent approval</li>
+          <li>Seeded simulation, clearly labelled — no live LLMs; <strong>9/9 tests</strong> passing with CI</li>
+        </ul></div></div>
+        <div class="tags"><span class="tagchip">Python</span><span class="tagchip">agent safety</span><span class="tagchip">monitoring</span><span class="tagchip">simulation</span><span class="tagchip">pytest</span></div>
+        <div class="project-actions">
+          <button class="expand-btn" aria-expanded="false">Details <span class="arr">▾</span></button>
+          <a class="project-link" href="https://github.com/ashwithabathini/goal-drift-watchdog" target="_blank" rel="noopener">View on GitHub ↗</a>
+          <a class="project-link" href="https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/" target="_blank" rel="noopener">OpenAI's report ↗</a>
+        </div>
+      </article>
+
       <article class="project" data-cat="ml">
         <span class="cat">LLM Safety · Evaluation</span>
         <h3>LLM Red Team Evaluation Harness</h3>
