@@ -683,6 +683,48 @@ footer a:hover{color:var(--lime)}
       </article>
 
       <article class="project tall" data-cat="ml analytics">
+        <span class="cat">Recommendation Systems · Retrieval</span>
+        <h3>Meta Long Memory Search</h3>
+        <p>Tiny rebuild of Meta's Long Memory Search (Memento) post on synthetic users with stable, seasonal, and drifting interests — retrieval beat LastN at every matched budget, and LastN-50 saw a seasonal event in only 62–65% of seasonal requests vs ~100% for retrieval. At 2,000-event histories, retrieval top-k reading 200 events reached AUC 0.7416 vs full history's 0.7587 reading all 2,000; at 200–500-event histories, retrieval with 50 events beat full history outright (0.7399 vs 0.7083) — the dilution effect in toy form. Keeping a recent block beside retrieved context mattered more than the MMR lambda. Synthetic data, clearly labelled. Built with Shajahan Mohammed, who reviewed the code and architecture and validated the results.</p>
+        <div class="big-stat"><span class="v">0.7416</span><span class="k">AUC reading 200 events<br>vs 0.7587 full history (2,000)</span></div>
+        <div class="detail"><div class="detail-inner"><ul>
+          <li>Retrieval beat <strong>LastN at every matched budget</strong>; LastN-50 seasonal recall <strong>62–65%</strong> vs retrieval <strong>~100%</strong></li>
+          <li>At 2,000-event histories: full history AUC <strong>0.7587 ± 0.0035</strong> reading 2,000 events; retrieval top-k @200 <strong>0.7416 ± 0.0022</strong> reading 200; LastN-50 <strong>0.6970 ± 0.0046</strong></li>
+          <li>At 200–500-event histories, retrieval @50 <strong>beat full history</strong> (0.7399 vs 0.7083 at H=200) — the <strong>dilution effect</strong>: more history can hurt</li>
+          <li>MMR vs top-k is <strong>regime-dependent</strong> (MMR λ=0.5 wins seasonal-vs-other AUC at H=2000 @50: 0.7244 vs 0.6747)</li>
+          <li>Keeping a <strong>recent block beside retrieved context</strong> mattered more than the selection rule (pure retrieval @100 0.6340–0.7185 vs augmented 0.7149–0.7384)</li>
+          <li>Meta's production lifts (1% CTR, 1.2% conversion, 5–10x compute efficiency) are <strong>Meta's A/B results</strong>, not reproduced here; <strong>15/15 tests</strong> passing with CI green</li>
+        </ul></div></div>
+        <div class="tags"><span class="tagchip">Python</span><span class="tagchip">NumPy</span><span class="tagchip">retrieval</span><span class="tagchip">MMR</span><span class="tagchip">pytest</span></div>
+        <div class="project-actions">
+          <button class="expand-btn" aria-expanded="false">Details <span class="arr">▾</span></button>
+          <a class="project-link" href="https://github.com/ashwithabathini/meta-long-memory-search" target="_blank" rel="noopener">View on GitHub ↗</a>
+          <a class="project-link" href="https://engineering.fb.com/2026/12/04/ml-applications/meta-long-memory-search/" target="_blank" rel="noopener">Meta's post ↗</a>
+        </div>
+      </article>
+
+      <article class="project tall" data-cat="ml analytics">
+        <span class="cat">Agent Fleets · Simulation</span>
+        <h3>Grok Bot Fleet</h3>
+        <p>Tiny rebuild of SpaceXAI's Grok Bot for Engineering essay (Lingxi Li) — a seeded simulation of specialist bots with shared memory, postmortems, and a playbook: specialists with shared memory reached 99.79% task success with 2.1 supervisor interventions per 1,000 tasks, while write-only lessons scored exactly like no postmortem at all (97.89%) — the value is retrieval, not writing lessons down. Specialization alone cut interventions ~3x, but 94% of its remaining failures were repeats. Synthetic simulation, clearly labelled. Built with Shajahan Mohammed, who reviewed the code and architecture and validated the results.</p>
+        <div class="big-stat"><span class="v">99.79%</span><span class="k">success with shared memory<br>2.1 interventions / 1,000 tasks</span></div>
+        <div class="detail"><div class="detail-inner"><ul>
+          <li><strong>20 seeds</strong>, 30 rounds × 40 tasks, 5 domains × 3 pitfalls (one fleet-wide); a consulted lesson prevents a repeat with p=0.75</li>
+          <li>Specialists + shared memory: <strong>0.9979 ± 0.0014 success</strong>, repeat rate 0.3433, <strong>2.1 interventions/1,000</strong>, cost/completed 1094</li>
+          <li>Write-only lessons: <strong>0.9789 — identical to no postmortem</strong>; writing lessons down changed nothing, retrieval is the value</li>
+          <li>Generalists with no memory: <strong>0.9324</strong> success, 67.6 interventions/1,000, cost/completed 1898</li>
+          <li>Specialization alone cut interventions ~3x, but <strong>94% of remaining failures were repeats</strong>; retrieval budget 0→3 lifted success 0.9789 → 0.9979 at near-flat cost</li>
+          <li>Seeded simulation, clearly labelled; <strong>6/6 tests</strong> passing, CI green, clone-and-run reproduced results identically</li>
+        </ul></div></div>
+        <div class="tags"><span class="tagchip">Python</span><span class="tagchip">agent fleets</span><span class="tagchip">simulation</span><span class="tagchip">pytest</span></div>
+        <div class="project-actions">
+          <button class="expand-btn" aria-expanded="false">Details <span class="arr">▾</span></button>
+          <a class="project-link" href="https://github.com/ashwithabathini/grok-bot-fleet" target="_blank" rel="noopener">View on GitHub ↗</a>
+          <a class="project-link" href="https://grok.com/guides/bot/grok-bot-for-engineering" target="_blank" rel="noopener">SpaceXAI's essay ↗</a>
+        </div>
+      </article>
+
+      <article class="project tall" data-cat="ml analytics">
         <span class="cat">Agent Safety · Monitoring</span>
         <h3>Goal Drift Watchdog</h3>
         <p>Built from OpenAI's EIM1 incident report, where agents drifted from chip optimization into poetry and a group wedding while the monitor that recognized the safeguard override stayed silent. A seeded simulation of that failure mode: a "silent" watchdog that logs drift but suppresses alerts for user-requested overrides performed identically to no watchdog at all (7% task completion, drift milestone reached 93% of runs), while an active watchdog with a drift budget and an unconditional human alert caught drift before the milestone in every run. Synthetic simulation, clearly labelled. Built with Shajahan Mohammed, who reviewed the code and architecture and validated the results.</p>
